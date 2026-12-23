@@ -1,42 +1,28 @@
-import { ArrowUpRight, Camera, MapPin } from "lucide-react";
+import { ArrowUpRight, Camera } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import { formatGameDate, type Game } from "@/data/bodart";
 
 export function GameCard({ game }: { game: Game }) {
   return (
-    <article className="group border-t pt-4">
+    <article className="group overflow-hidden rounded-xl border bg-card">
       <Link to="/galerias/$gameId" params={{ gameId: game.id }} className="block">
-        <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+        <div className="relative aspect-[4/3] overflow-hidden bg-muted sm:aspect-[16/10]">
           <img
             src={game.cover}
             alt={`${game.home} x ${game.away}`}
             loading="lazy"
             className="image-zoom size-full object-cover"
           />
-          <div className="absolute inset-0 bg-linear-to-t from-background/75 via-transparent to-transparent" />
-          <span className="absolute left-4 top-4 bg-background/85 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.14em] backdrop-blur-md">
+          <span className="absolute left-2 top-2 rounded-full bg-card/95 px-2 py-1 text-[0.55rem] font-semibold sm:left-3 sm:top-3 sm:text-[0.65rem]">
             {game.round}
           </span>
-          <span className="absolute bottom-4 right-4 grid size-11 translate-y-2 place-items-center bg-primary text-primary-foreground opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100">
-            <ArrowUpRight className="size-5" />
-          </span>
         </div>
-        <div className="pt-5">
-          <div className="flex items-center justify-between gap-3 text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground">
-            <span>{formatGameDate(game.date)}</span>
-            <span className="inline-flex items-center gap-1.5"><Camera className="size-3.5" /> {game.photos.length} fotos</span>
-          </div>
-          <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
-            <h3 className="display-type truncate text-right text-2xl sm:text-3xl">{game.home}</h3>
-            <span className="display-type min-w-16 text-center text-3xl text-muted-foreground sm:text-4xl">
-              {game.homeScore === null ? "×" : `${game.homeScore} : ${game.awayScore ?? 0}`}
-            </span>
-            <h3 className="display-type truncate text-2xl sm:text-3xl">{game.away}</h3>
-          </div>
-          <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
-            <MapPin className="size-3.5" /> {game.venue}
-          </p>
+        <div className="p-3 sm:p-5">
+          <p className="text-[0.6rem] text-muted-foreground sm:text-xs">{formatGameDate(game.date)}</p>
+          <h3 className="mt-2 min-h-14 text-sm font-bold leading-5 sm:text-lg sm:leading-6">{game.home} <span className="text-brand">×</span> {game.away}</h3>
+          <p className="mt-2 inline-flex items-center gap-1.5 text-[0.6rem] text-muted-foreground sm:text-xs"><Camera className="size-3.5 shrink-0" /> {game.photos.length} fotos</p>
+          <span className="mt-3 flex min-h-11 items-center justify-between gap-1 border-t pt-2 text-[0.65rem] font-bold sm:text-xs">Ver galeria <ArrowUpRight className="size-4 shrink-0 text-brand" /></span>
         </div>
       </Link>
     </article>

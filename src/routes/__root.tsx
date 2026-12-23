@@ -69,11 +69,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "BODART — Fotografia esportiva" },
-      { name: "description", content: "Fotografia de futebol autoral, campeonatos e galerias de jogos por BODART." },
+      { title: "BODART — Encontre suas fotos de jogo" },
+      { name: "description", content: "Encontre seu jogo, abra a galeria e selecione suas fotografias esportivas na BODART." },
       { name: "author", content: "BODART" },
-      { property: "og:title", content: "BODART — Fotografia esportiva" },
-      { property: "og:description", content: "O jogo vive. A imagem permanece. Explore as galerias esportivas BODART." },
+      { property: "og:title", content: "BODART — Encontre suas fotos de jogo" },
+      { property: "og:description", content: "Seu jogo. Suas fotos. Encontre sua partida e selecione seus melhores momentos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -132,7 +132,7 @@ function RootComponent() {
         <ScrollManager />
         <SiteHeader />
         <main><Outlet /></main>
-        <SiteFooter />
+        <div className="pb-20 lg:pb-0"><SiteFooter /></div>
         <SelectionSheet />
         <Toaster position="bottom-right" />
       </BodartProvider>

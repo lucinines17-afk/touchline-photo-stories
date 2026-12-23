@@ -73,7 +73,7 @@ function GalleryPage() {
     <>
       <section className="border-b pt-[72px]">
         <div className="mx-auto max-w-[1440px] px-5 pb-12 pt-10 sm:px-8 lg:px-12 lg:pb-16 lg:pt-14">
-          <Link to="/" hash="jogos" className="mb-10 inline-flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground">
+          <Link to="/" hash="jogos" className="mb-6 inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground">
             <ArrowLeft className="size-4" /> Voltar para jogos
           </Link>
           <div className="grid gap-9 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -83,9 +83,9 @@ function GalleryPage() {
                 <span className="size-1 rounded-full bg-muted-foreground" />
                 <span>{game.round}</span>
               </div>
-              <h1 className="display-type text-[clamp(3.4rem,7.5vw,7.5rem)] leading-[0.85]">
+              <h1 className="display-type text-[clamp(2.4rem,6vw,5rem)] leading-[0.95]">
                 <span className="block">{game.home}</span>
-                <span className="my-2 block text-muted-foreground">
+                <span className="my-2 block text-brand">
                   {game.homeScore === null ? "contra" : `${game.homeScore} : ${game.awayScore ?? 0}`}
                 </span>
                 <span className="block">{game.away}</span>
@@ -116,7 +116,7 @@ function GalleryPage() {
             <p className="uppercase tracking-[0.12em]">Prévias demonstrativas com marca d’água</p>
           </div>
           {game.photos.length > 0 ? (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
               {game.photos.map((photo, index) => (
                 <PhotoCard key={photo.id} photo={photo} onOpen={() => setCurrentIndex(index)} />
               ))}
@@ -133,7 +133,7 @@ function GalleryPage() {
       </section>
 
       {selectedInGame.length > 0 ? (
-        <div className="fixed bottom-4 left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 items-center justify-between gap-4 border bg-popover/95 p-3 pl-5 shadow-2xl backdrop-blur-xl">
+        <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 items-center justify-between gap-4 rounded-xl border bg-popover p-3 pl-5 shadow-lg lg:bottom-4">
           <p className="text-sm"><strong>{selectedInGame.length}</strong> {selectedInGame.length === 1 ? "foto deste jogo" : "fotos deste jogo"}</p>
           <Button className="rounded-none text-xs uppercase tracking-wider" onClick={() => setSelectionOpen(true)}>Revisar <ArrowRight /></Button>
         </div>
@@ -166,8 +166,8 @@ function GalleryPage() {
               </div>
               <div className="relative max-h-[65vh] overflow-hidden bg-muted">
                 <img src={currentPhoto.src} alt={currentPhoto.alt} className="mx-auto max-h-[65vh] w-full object-contain" />
-                <span className="pointer-events-none absolute inset-0 grid -rotate-12 place-items-center text-primary/45">
-                  <span className="border-y border-primary/35 px-6 py-2 text-center text-xs font-bold uppercase tracking-[0.25em] sm:text-lg">Bodart · Prévia</span>
+                <span className="pointer-events-none absolute inset-0 grid -rotate-12 place-items-center text-photo-foreground/75">
+                  <span className="border-y border-photo-foreground/50 bg-photo-overlay/20 px-6 py-2 text-center text-xs font-bold uppercase tracking-[0.25em] sm:text-lg">Bodart · Prévia</span>
                 </span>
               </div>
               <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">

@@ -1,6 +1,6 @@
 # BODART — tarefas atuais
 
-- [x] Criar a identidade visual escura e a página inicial responsiva.
-- [x] Implementar campeonatos, jogos recentes e galerias individuais com seleção de fotos.
-- [x] Criar a página do fotógrafo e o painel administrativo demonstrativo.
-- [x] Verificar navegação, interações, layout móvel e ausência de erros.
+- [x] Aplicar identidade clara com detalhes dourados e foco no celular.
+- [x] Reorganizar início para buscar jogos, filtrar campeonatos e abrir álbuns.
+- [x] Manter seleção e painel funcionais, sem simular compras reais.
+- [x] Verificar busca, galerias, seleção e apresentação em celular e computador.

@@ -1,4 +1,4 @@
-import { Aperture, ArrowUpRight, Images, Menu, Settings2 } from "lucide-react";
+import { Aperture, ArrowUpRight, Images, Menu, Settings2, Trophy } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -15,16 +15,14 @@ import {
 } from "@/components/ui/sheet";
 
 const navigation = [
-  { label: "Início", to: "/", hash: undefined },
+  { label: "Encontrar meu jogo", to: "/", hash: "jogos" },
   { label: "Campeonatos", to: "/", hash: "campeonatos" },
-  { label: "Jogos recentes", to: "/", hash: "jogos" },
-  { label: "O fotógrafo", to: "/fotografo", hash: undefined },
 ] as const;
 
 export function Brand() {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <Aperture className="size-5" strokeWidth={1.5} />
+      <Aperture className="size-5 text-brand" strokeWidth={1.5} />
       <span className="display-type text-[1.65rem] leading-none tracking-[0.12em]">Bodart</span>
     </span>
   );
@@ -35,7 +33,8 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b bg-background/85 backdrop-blur-xl">
+    <>
+    <header className="fixed inset-x-0 top-0 z-40 border-b bg-card">
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         <Link to="/" aria-label="BODART — página inicial" className="shrink-0">
           <Brand />
@@ -49,7 +48,7 @@ export function SiteHeader() {
               {...(item.hash ? { hash: item.hash } : {})}
               className="text-[0.7rem] font-semibold uppercase tracking-[0.13em] text-muted-foreground transition-colors hover:text-foreground"
               activeProps={{ className: "text-foreground" }}
-              activeOptions={{ exact: item.to === "/" && !item.hash }}
+              activeOptions={{ exact: true }}
             >
               {item.label}
             </Link>
@@ -65,7 +64,7 @@ export function SiteHeader() {
           >
             <Images className="size-4" />
             <span className="hidden sm:inline">Minha seleção</span>
-            <span className="grid min-w-5 place-items-center rounded-full bg-primary px-1.5 py-0.5 text-[0.65rem] font-bold text-primary-foreground">
+            <span className="grid min-w-5 place-items-center rounded-full bg-brand-soft px-1.5 py-0.5 text-[0.65rem] font-bold text-brand">
               {selectedPhotos.length}
             </span>
           </Button>
@@ -110,11 +109,17 @@ export function SiteHeader() {
                   </Link>
                 </SheetClose>
               </nav>
-              <p className="absolute bottom-6 left-6 text-xs text-muted-foreground">O jogo vive. A imagem permanece.</p>
+               <p className="absolute bottom-6 left-6 text-xs text-muted-foreground">Seu jogo. Suas fotos.</p>
             </SheetContent>
           </Sheet>
         </div>
       </div>
     </header>
+    <nav aria-label="Atalhos do atleta" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <Link to="/" hash="jogos" className="flex min-h-16 flex-col items-center justify-center gap-1 text-[0.65rem] font-semibold"><Images className="size-5 text-brand" />Jogos</Link>
+      <Link to="/" hash="campeonatos" className="flex min-h-16 flex-col items-center justify-center gap-1 text-[0.65rem] font-semibold"><Trophy className="size-5 text-brand" />Campeonatos</Link>
+      <button type="button" onClick={() => setSelectionOpen(true)} className="flex min-h-16 flex-col items-center justify-center gap-1 text-[0.65rem] font-semibold"><Images className="size-5 text-brand" />Seleção ({selectedPhotos.length})</button>
+    </nav>
+    </>
   );
 }

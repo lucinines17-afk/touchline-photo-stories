@@ -9,7 +9,7 @@ export function PhotoCard({ photo, onOpen }: { photo: Photo; onOpen: () => void 
   const selected = selectedPhotos.some((item) => item.id === photo.id);
 
   return (
-    <article className={`group relative bg-muted transition-shadow ${selected ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : ""}`}>
+    <article className={`group overflow-hidden rounded-lg border bg-card ${selected ? "ring-2 ring-brand ring-offset-2 ring-offset-background" : ""}`}>
       <button
         type="button"
         className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden text-left"
@@ -20,12 +20,12 @@ export function PhotoCard({ photo, onOpen }: { photo: Photo; onOpen: () => void 
         <span className="absolute left-3 top-3 bg-background/75 px-2 py-1 text-[0.6rem] font-semibold tracking-[0.12em] backdrop-blur-sm">
           BDT—{String(photo.number).padStart(3, "0")}
         </span>
-        <span className="pointer-events-none absolute inset-0 grid -rotate-12 place-items-center text-primary/45">
-          <span className="border-y border-primary/35 px-4 py-1.5 text-center font-sans text-[0.58rem] font-bold uppercase tracking-[0.22em] sm:text-xs">
+        <span className="pointer-events-none absolute inset-0 grid -rotate-12 place-items-center text-photo-foreground/75">
+          <span className="border-y border-photo-foreground/50 bg-photo-overlay/20 px-4 py-1.5 text-center font-sans text-[0.58rem] font-bold uppercase tracking-[0.22em] sm:text-xs">
             Bodart · Prévia
           </span>
         </span>
-        <span className="absolute bottom-3 left-3 grid size-8 place-items-center bg-background/75 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+        <span className="absolute bottom-2 left-2 grid size-8 place-items-center rounded bg-card/90">
           <Expand className="size-3.5" />
         </span>
       </button>
@@ -33,7 +33,7 @@ export function PhotoCard({ photo, onOpen }: { photo: Photo; onOpen: () => void 
         type="button"
         variant={selected ? "default" : "secondary"}
         size="sm"
-        className="absolute bottom-3 right-3 rounded-none text-[0.65rem] uppercase tracking-wider shadow-lg"
+        className="h-11 w-full rounded-none text-[0.65rem] uppercase tracking-wider"
         onClick={() => togglePhoto(photo)}
         aria-pressed={selected}
       >

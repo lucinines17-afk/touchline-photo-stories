@@ -1,17 +1,20 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Camera, Images, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Camera, Check, Images, Search, Trophy, X } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { z } from "zod";
 
 import { useBodart } from "@/components/bodart/bodart-provider";
 import { GameCard } from "@/components/bodart/game-card";
-import { formatGameDate, getFeaturedGame, images } from "@/data/bodart";
+import { formatGameDate, getFeaturedGame } from "@/data/bodart";
+import { filterGames } from "@/lib/game-search";
 
 export const Route = createFileRoute("/")({
+  validateSearch: z.object({ q: z.string().optional(), championship: z.string().optional() }),
   head: () => ({
     meta: [
-      { title: "BODART — O jogo vive. A imagem permanece." },
-      { name: "description", content: "Fotografia esportiva autoral. Explore campeonatos, jogos recentes e galerias de futebol BODART." },
-      { property: "og:title", content: "BODART — O jogo vive. A imagem permanece." },
-      { property: "og:description", content: "Coberturas de futebol com olhar autoral. Encontre seu jogo e selecione suas fotografias." },
+      { title: "BODART — Encontre suas fotos de jogo" },
+      { name: "description", content: "Busque sua equipe ou campeonato, encontre a galeria do jogo e selecione suas fotos na BODART." },
+      { property: "og:title", content: "BODART — Encontre suas fotos de jogo" },
+      { property: "og:description", content: "Seu jogo. Suas fotos. Encontre sua partida e selecione seus melhores momentos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -21,206 +24,95 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { championships, games } = useBodart();
+  const { q = "", championship = "" } = Route.useSearch();
+  const navigate = Route.useNavigate();
   const featuredGame = getFeaturedGame(games);
+  const filteredGames = filterGames(games, championships, q, championship);
+  const filtering = q.trim() !== "" || championship !== "";
 
   return (
     <>
-      <section className="relative flex min-h-[760px] items-center overflow-hidden pt-[72px] lg:min-h-[900px] lg:h-[100svh]">
-        <img
-          src={featuredGame?.cover ?? images.hero}
-          alt={featuredGame ? `Fotografia da partida ${featuredGame.home} x ${featuredGame.away}` : "Fotografia esportiva BODART"}
-          width={1536}
-          height={1024}
-          fetchPriority="high"
-          className="absolute inset-0 size-full object-cover object-[68%_center]"
-        />
-        <div className="absolute inset-0 bg-linear-to-r from-background via-background/65 to-background/5" />
-        <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-background/30" />
-
-        <div className="relative mx-auto w-full max-w-[1440px] px-5 pb-40 pt-20 sm:px-8 lg:px-12 lg:pb-28 lg:pt-12">
-          <div className="max-w-3xl">
-            <div className="mb-7 flex items-center gap-3">
-              <span className="h-px w-10 bg-foreground" />
-              <p className="eyebrow">Fotografia esportiva · São Paulo</p>
-            </div>
-            <h1 className="display-type text-[clamp(4.4rem,10vw,9.5rem)] leading-[0.78]">
-              O jogo vive.<br />
-              <span className="text-muted-foreground">A imagem</span><br />
-              permanece.
-            </h1>
-            <p className="mt-8 max-w-md text-sm leading-7 text-muted-foreground sm:text-base">
-              A intensidade de cada lance, a emoção de cada conquista. Fotografia de futebol com olhar autoral e presença em campo.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
-                to="/"
-                hash="jogos"
-                className="inline-flex h-13 items-center justify-center gap-3 bg-primary px-6 text-xs font-bold uppercase tracking-[0.12em] text-primary-foreground transition-opacity hover:opacity-85"
-              >
-                Explorar galerias <ArrowRight className="size-4" />
-              </Link>
-              <Link
-                to="/fotografo"
-                className="inline-flex h-13 items-center justify-center gap-3 border border-input bg-background/20 px-6 text-xs font-bold uppercase tracking-[0.12em] backdrop-blur-sm transition-colors hover:bg-accent"
-              >
-                Conheça o fotógrafo <ArrowUpRight className="size-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className="absolute inset-x-0 bottom-0 border-t bg-background/60 backdrop-blur-lg">
-          <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-5 px-5 py-5 sm:px-8 lg:grid-cols-[1fr_1fr_auto] lg:px-12">
-            <div className="hidden items-center gap-3 text-muted-foreground lg:flex">
-              <ArrowDown className="size-4" />
-              <span className="eyebrow">Role para descobrir</span>
-            </div>
-            {featuredGame ? (
-              <Link to="/galerias/$gameId" params={{ gameId: featuredGame.id }} className="group min-w-0">
-                <p className="eyebrow mb-2 text-muted-foreground">Última cobertura · {formatGameDate(featuredGame.date)}</p>
-                <p className="display-type truncate text-xl transition-colors group-hover:text-muted-foreground sm:text-2xl">
-                  {featuredGame.home} <span className="mx-2 text-muted-foreground">×</span> {featuredGame.away}
-                </p>
-              </Link>
-            ) : null}
-            {featuredGame ? (
-              <Link
-                to="/galerias/$gameId"
-                params={{ gameId: featuredGame.id }}
-                className="grid size-11 place-items-center border border-input transition-colors hover:bg-accent"
-                aria-label="Abrir última galeria"
-              >
-                <ArrowUpRight className="size-5" />
-              </Link>
-            ) : (
-              <Link to="/admin" className="grid size-11 place-items-center border border-input" aria-label="Abrir painel">
-                <ArrowUpRight className="size-5" />
-              </Link>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section id="campeonatos" className="scroll-mt-16 py-24 lg:py-32">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="mb-12 grid items-end gap-6 md:grid-cols-2">
+      <section id="jogos" className="scroll-mt-20 pt-[104px] sm:pt-32">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+          <div className="mb-7 grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
-              <p className="eyebrow mb-4 text-muted-foreground">01 · Em campo</p>
-              <h2 className="display-type text-6xl leading-[0.9] sm:text-7xl lg:text-8xl">Campeonatos</h2>
+              <p className="eyebrow mb-3 text-brand">Fotografia esportiva · BODART</p>
+              <h1 className="display-type text-[3rem] leading-[0.95] sm:text-7xl">Seu jogo.<br className="sm:hidden" /> Suas fotos.</h1>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">Encontre sua partida e selecione os momentos que são seus.</p>
             </div>
-            <p className="max-w-md text-sm leading-7 text-muted-foreground md:justify-self-end">
-              Coberturas completas, do apito inicial à comemoração. Escolha uma competição e encontre cada partida.
-            </p>
+            <div className="flex items-center gap-4 text-[0.65rem] font-semibold text-muted-foreground sm:gap-6">
+              <span className="flex items-center gap-2"><span className="grid size-6 place-items-center rounded-full bg-brand-soft text-brand">1</span>Encontre</span>
+              <span className="flex items-center gap-2"><span className="grid size-6 place-items-center rounded-full bg-brand-soft text-brand">2</span>Explore</span>
+              <span className="flex items-center gap-2"><span className="grid size-6 place-items-center rounded-full bg-brand-soft text-brand">3</span>Selecione</span>
+            </div>
           </div>
 
-          <div className="grid gap-5 lg:grid-cols-3">
-            {championships.map((championship, index) => {
-              const championshipGames = games.filter((game) => game.championshipId === championship.id);
-              const firstGame = championshipGames[0];
-              const totalPhotos = championshipGames.reduce((total, game) => total + game.photos.length, 0);
-              return (
-                <article key={championship.id} className="group relative min-h-[430px] overflow-hidden bg-card sm:min-h-[500px]">
-                  <img src={championship.image} alt={championship.name} loading="lazy" className="image-zoom absolute inset-0 size-full object-cover grayscale-[35%]" />
-                  <div className="absolute inset-0 bg-linear-to-t from-background via-background/35 to-background/10" />
-                  <div className="relative flex min-h-[430px] flex-col justify-between p-6 sm:min-h-[500px] sm:p-7">
-                    <div className="flex items-start justify-between">
-                      <span className="display-type text-2xl text-muted-foreground">0{index + 1}</span>
-                      <span className="eyebrow border border-input bg-background/25 px-3 py-2 backdrop-blur-md">{championship.season}</span>
-                    </div>
-                    <div>
-                      <p className="eyebrow mb-3 text-muted-foreground">{championship.category}</p>
-                      <h3 className="display-type max-w-xs text-5xl leading-[0.9]">{championship.name}</h3>
-                      <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
-                        <span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5" />{championship.location}</span>
-                        <span className="inline-flex items-center gap-1.5"><Images className="size-3.5" />{totalPhotos} fotos</span>
-                      </div>
-                      {firstGame ? (
-                        <Link to="/galerias/$gameId" params={{ gameId: firstGame.id }} className="mt-7 flex items-center justify-between border-t pt-5 text-xs font-bold uppercase tracking-[0.14em]">
-                          Ver {championshipGames.length} {championshipGames.length === 1 ? "jogo" : "jogos"}
-                          <ArrowUpRight className="size-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                        </Link>
-                      ) : (
-                        <Link to="/admin" className="mt-7 flex items-center justify-between border-t pt-5 text-xs font-bold uppercase tracking-[0.14em]">
-                          Cadastrar primeiro jogo <ArrowUpRight className="size-5" />
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+          <div role="search" className="mb-5 flex h-14 items-center gap-3 rounded-lg border bg-card px-4 focus-within:ring-2 focus-within:ring-ring">
+            <Search className="size-5 shrink-0 text-brand" />
+            <input
+              type="search"
+              aria-label="Buscar equipe, jogo ou campeonato"
+              placeholder="Busque sua equipe ou campeonato"
+              value={q}
+              onChange={(event) => { const value = event.target.value; void navigate({ search: (prev) => ({ ...prev, q: value || undefined }), replace: true, resetScroll: false }); }}
+              className="h-full min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+            />
           </div>
-        </div>
-      </section>
 
-      <section id="jogos" className="scroll-mt-16 border-y bg-secondary/35 py-24 lg:py-32">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="eyebrow mb-4 text-muted-foreground">02 · Cobertura recente</p>
-              <h2 className="display-type text-6xl leading-[0.9] sm:text-7xl lg:text-8xl">Jogos recentes</h2>
-            </div>
-            <p className="max-w-xs text-sm leading-7 text-muted-foreground">Encontre sua partida. Reviva cada momento. Selecione suas melhores memórias.</p>
+          <div className="mb-7 flex flex-wrap gap-2" aria-label="Filtrar por campeonato">
+            <button type="button" aria-pressed={!championship} onClick={() => void navigate({ search: (prev) => ({ ...prev, championship: undefined }), resetScroll: false })} className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition-colors ${!championship ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-accent"}`}>Todos os jogos</button>
+            {championships.map((item) => (
+              <button key={item.id} type="button" aria-pressed={championship === item.id} onClick={() => void navigate({ search: (prev) => ({ ...prev, championship: item.id }), resetScroll: false })} className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition-colors ${championship === item.id ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-accent"}`}>{item.name}</button>
+            ))}
           </div>
-          <div className="grid gap-x-6 gap-y-14 lg:grid-cols-2">
-            {games.slice(0, 4).map((game) => <GameCard key={game.id} game={game} />)}
-          </div>
-        </div>
-      </section>
 
-      <section className="py-24 lg:py-32">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="mb-12 grid gap-6 md:grid-cols-[1fr_0.65fr] md:items-end">
-            <div>
-              <p className="eyebrow mb-4 text-muted-foreground">03 · Olhar BODART</p>
-              <h2 className="display-type text-6xl leading-[0.88] sm:text-7xl lg:text-8xl">Um jogo.<br /><span className="text-muted-foreground">Mil histórias.</span></h2>
-            </div>
-            <p className="max-w-sm text-sm leading-7 text-muted-foreground md:justify-self-end">Do movimento decisivo aos detalhes que quase ninguém vê. Uma narrativa visual dentro e fora das quatro linhas.</p>
-          </div>
-          {featuredGame ? (
-            <Link to="/galerias/$gameId" params={{ gameId: featuredGame.id }} className="group grid auto-rows-[210px] grid-cols-2 gap-2 sm:auto-rows-[280px] lg:grid-cols-12 lg:grid-rows-2">
-              {[
-                { src: "/images/gallery-duel.jpg", alt: "Disputa intensa pela bola", className: "col-span-2 lg:col-span-7 lg:row-span-2" },
-                { src: "/images/gallery-fans.jpg", alt: "Torcida vista das arquibancadas", className: "lg:col-span-5" },
-                { src: "/images/gallery-details.jpg", alt: "Chuteiras e bola no gramado", className: "lg:col-span-2" },
-                { src: "/images/gallery-women-celebration.jpg", alt: "Jogadoras celebrando um gol", className: "col-span-2 lg:col-span-2" },
-              ].map((image, index) => (
-                <div key={image.src} className={`relative overflow-hidden bg-muted ${image.className}`}>
-                  <img src={image.src} alt={image.alt} loading="lazy" className="image-zoom size-full object-cover" />
-                  <span className="absolute bottom-3 left-3 bg-background/75 px-2 py-1 text-[0.6rem] uppercase tracking-[0.15em] backdrop-blur-sm">Quadro 0{index + 1}</span>
-                </div>
-              ))}
-              <div className="col-span-2 flex items-center justify-between bg-primary p-4 text-primary-foreground lg:col-span-1 lg:col-start-12 lg:row-start-2 lg:flex-col lg:items-start">
-                <span className="display-type text-3xl leading-none">Ver<br />galeria</span>
-                <ArrowUpRight className="size-7" />
+          {!filtering && featuredGame ? (
+            <Link to="/galerias/$gameId" params={{ gameId: featuredGame.id }} className="group mb-9 grid overflow-hidden rounded-xl border bg-card md:grid-cols-[1.3fr_1fr]">
+              <div className="relative aspect-[16/9] overflow-hidden bg-muted md:aspect-auto md:min-h-72">
+                <img src={featuredGame.cover} alt={`Fotografia da partida ${featuredGame.home} x ${featuredGame.away}`} width={1536} height={1024} fetchPriority="high" className="size-full object-cover md:absolute md:inset-0" />
+                <span className="absolute left-4 top-4 rounded-full bg-photo-overlay/85 px-3 py-2 text-[0.6rem] font-bold uppercase tracking-wider text-photo-foreground">Último álbum</span>
+              </div>
+              <div className="flex flex-col justify-center p-5 sm:p-8">
+                <p className="eyebrow mb-3 text-brand">{formatGameDate(featuredGame.date)} · {featuredGame.round}</p>
+                <h2 className="display-type text-3xl leading-tight sm:text-4xl">{featuredGame.home} <span className="text-brand">×</span> {featuredGame.away}</h2>
+                <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><Camera className="size-4" />{featuredGame.photos.length} fotos para explorar</p>
+                <span className="mt-5 flex min-h-11 items-center justify-between border-t pt-4 text-xs font-bold">Abrir galeria <ArrowUpRight className="size-5 text-brand" /></span>
               </div>
             </Link>
           ) : null}
+
+          <div className="mb-5 flex items-center justify-between gap-3">
+            <h2 className="display-type text-3xl sm:text-4xl">{filtering ? "Resultados da busca" : "Álbuns recentes"}</h2>
+            <span className="shrink-0 text-xs text-muted-foreground" aria-live="polite">{filteredGames.length} {filteredGames.length === 1 ? "jogo" : "jogos"}</span>
+          </div>
+          {filtering ? <button type="button" onClick={() => void navigate({ search: {}, resetScroll: false })} className="mb-5 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-muted-foreground"><X className="size-4" />Limpar filtros</button> : null}
+          {filteredGames.length ? (
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">{filteredGames.map((game) => <GameCard key={game.id} game={game} />)}</div>
+          ) : (
+            <div className="rounded-xl border border-dashed px-6 py-12 text-center">
+              <Search className="mx-auto mb-4 size-7 text-brand" />
+              <h3 className="text-lg font-semibold">Nenhum jogo encontrado</h3>
+              <p className="mt-2 text-sm text-muted-foreground">Tente outro nome de equipe ou remova os filtros.</p>
+              <button type="button" onClick={() => void navigate({ search: {}, resetScroll: false })} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground">Ver todos os jogos <ArrowRight className="size-4" /></button>
+            </div>
+          )}
         </div>
       </section>
 
-      <section className="border-t bg-card">
-        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
-          <div className="relative min-h-[520px] overflow-hidden lg:min-h-[680px]">
-            <img src="/images/rafael-bodart.jpg" alt="Retrato do fotógrafo esportivo Rafael Bodart" loading="lazy" className="absolute inset-0 size-full object-cover object-center" />
-            <div className="absolute inset-0 bg-linear-to-t from-background/50 to-transparent" />
-            <p className="eyebrow absolute bottom-6 left-6 bg-background/70 px-3 py-2 backdrop-blur-md">Rafael Bodart · Fotógrafo</p>
+      <section id="campeonatos" className="scroll-mt-24 py-12 sm:py-20">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+          <div className="mb-6 flex items-center gap-3"><Trophy className="size-6 text-brand" /><h2 className="display-type text-3xl sm:text-4xl">Explore por campeonato</h2></div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {championships.map((item) => {
+              const count = games.filter((game) => game.championshipId === item.id).length;
+              return <Link key={item.id} to="/" search={{ championship: item.id }} hash="jogos" className="flex items-center justify-between gap-3 rounded-xl border bg-card p-5 transition-colors hover:border-brand"><div className="min-w-0"><p className="mb-2 text-[0.6rem] font-semibold uppercase tracking-wider text-brand">{item.category}</p><h3 className="text-sm font-bold">{item.name}</h3><p className="mt-2 text-xs text-muted-foreground">{count} {count === 1 ? "jogo" : "jogos"} · {item.season}</p></div><ArrowUpRight className="size-5 shrink-0 text-brand" /></Link>;
+            })}
           </div>
-          <div className="flex flex-col justify-center px-5 py-20 sm:px-12 lg:px-20">
-            <p className="eyebrow mb-5 text-muted-foreground">Por trás das lentes</p>
-            <h2 className="display-type text-6xl leading-[0.9] sm:text-7xl">Precisão técnica.<br /><span className="text-muted-foreground">Olhar humano.</span></h2>
-            <p className="mt-7 max-w-lg text-sm leading-8 text-muted-foreground">
-              Há oito anos transformando velocidade em memória. Rafael Bodart combina leitura de jogo, sensibilidade e técnica para registrar imagens que continuam contando a partida muito depois do apito final.
-            </p>
-            <div className="mt-9 grid grid-cols-3 gap-4 border-y py-6">
-              <div><strong className="display-type block text-4xl">08+</strong><span className="mt-1 block text-[0.6rem] uppercase tracking-wider text-muted-foreground">Anos em campo</span></div>
-              <div><strong className="display-type block text-4xl">420</strong><span className="mt-1 block text-[0.6rem] uppercase tracking-wider text-muted-foreground">Jogos cobertos</span></div>
-              <div><strong className="display-type block text-4xl">86K</strong><span className="mt-1 block text-[0.6rem] uppercase tracking-wider text-muted-foreground">Fotos entregues</span></div>
-            </div>
-            <Link to="/fotografo" className="mt-8 inline-flex w-fit items-center gap-3 text-xs font-bold uppercase tracking-[0.14em]">
-              Conhecer minha história <ArrowRight className="size-4" />
-            </Link>
+          <div className="mt-9 flex items-start gap-3 rounded-xl bg-brand-soft p-5">
+            <Check className="mt-0.5 size-5 shrink-0 text-brand" />
+            <div><h3 className="text-sm font-semibold">Escolha suas fotos com calma</h3><p className="mt-2 text-xs leading-6 text-muted-foreground">Abra a galeria, amplie as imagens e reúna suas favoritas em Minha seleção. Compras estarão disponíveis em uma próxima etapa; nenhuma cobrança é feita agora.</p></div>
           </div>
+          <p className="mt-4 flex items-center gap-2 text-[0.65rem] text-muted-foreground"><Images className="size-3.5" />Acervo demonstrativo. Seleções e cadastros disponíveis durante esta sessão.</p>
         </div>
       </section>
     </>

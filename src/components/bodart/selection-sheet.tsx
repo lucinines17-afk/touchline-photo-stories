@@ -44,9 +44,9 @@ export function SelectionSheet() {
             <span className="mb-6 grid size-16 place-items-center rounded-full bg-primary text-primary-foreground">
               <Check className="size-7" />
             </span>
-            <h3 className="display-type text-4xl">Seleção registrada</h3>
+            <h3 className="display-type text-4xl">Seleção revisada</h3>
             <p className="mt-4 text-sm leading-7 text-muted-foreground">
-              Esta é uma demonstração. Nenhum pedido foi enviado e nenhuma cobrança foi realizada.
+              Você concluiu a revisão das suas fotos. Compras ainda não estão disponíveis; nenhum pedido foi enviado e nenhuma cobrança foi realizada.
             </p>
             <Button
               className="mt-8 rounded-none"
@@ -94,10 +94,10 @@ export function SelectionSheet() {
             </div>
             <SheetFooter className="border-t p-5">
               <p className="mb-4 text-xs leading-5 text-muted-foreground">
-                Demonstração sem pagamento. Finalizar apenas registra a seleção nesta sessão.
+                Suas fotos ficam reunidas nesta sessão. A compra será disponibilizada em uma próxima etapa, sem pagamentos agora.
               </p>
               <Button className="h-12 w-full rounded-none uppercase tracking-wider" onClick={() => setFinished(true)}>
-                Finalizar seleção <Check />
+                Concluir revisão <Check />
               </Button>
             </SheetFooter>
           </>
