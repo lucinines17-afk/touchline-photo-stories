@@ -35,6 +35,7 @@ export async function fetchAlbumPage(page: number, admin = false, search = "", c
   return {albums,games:albums.map(a=>albumToGame(a,urls.get(a.cover_path ?? "") ?? "")),total};
 }
 export function publicAlbumsOptions(page=0,search="",championship="") {return queryOptions({queryKey:["albums","public",page,search,championship],queryFn:()=>fetchAlbumPage(page,false,search,championship),staleTime:0});}
+export function latestAlbumsOptions(){return queryOptions({queryKey:["albums","latest"],queryFn:()=>fetchAlbumPage(0),staleTime:0});}
 export function championshipOptions(){return queryOptions({queryKey:["albums","championships"],queryFn:async()=>{
   const result:Championship[]=[];let offset=0;
   while(true){const {data,error}=await supabase.from("published_championships").select("championship,album_count").order("championship").range(offset,offset+99);if(error)throw error;if(!data?.length)break;

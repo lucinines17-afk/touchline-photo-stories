@@ -1,5 +1,6 @@
 # BODART — tarefas atuais
 
+- [x] Substituir a capa institucional pelo carrossel automático de Últimos eventos e verificar celular e computador.
 - [x] Conectar álbuns e fotos reais à Lovable Cloud, sem dados fictícios.
 - [x] Proteger painel com autenticação e permissão exclusiva de administrador.
 - [x] Criar perfil com nome e foto.
