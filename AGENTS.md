@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## BODART architecture
+
+- Keep this phase frontend-only: `BodartProvider` owns the fictional championships, games, uploads and photo selection in memory so every public page and the admin reflect the same session without real payments or persistence.
+

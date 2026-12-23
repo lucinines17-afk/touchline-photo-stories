@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as FotografoRouteImport } from './routes/fotografo'
+import { Route as GaleriasGameIdRouteImport } from './routes/galerias.$gameId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FotografoRoute = FotografoRouteImport.update({
+  id: '/fotografo',
+  path: '/fotografo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GaleriasGameIdRoute = GaleriasGameIdRouteImport.update({
+  id: '/galerias/$gameId',
+  path: '/galerias/$gameId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/fotografo': typeof FotografoRoute
+  '/galerias/$gameId': typeof GaleriasGameIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/fotografo': typeof FotografoRoute
+  '/galerias/$gameId': typeof GaleriasGameIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/fotografo': typeof FotografoRoute
+  '/galerias/$gameId': typeof GaleriasGameIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/admin' | '/fotografo' | '/galerias/$gameId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/admin' | '/fotografo' | '/galerias/$gameId'
+  id: '__root__' | '/' | '/admin' | '/fotografo' | '/galerias/$gameId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  FotografoRoute: typeof FotografoRoute
+  GaleriasGameIdRoute: typeof GaleriasGameIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fotografo': {
+      id: '/fotografo'
+      path: '/fotografo'
+      fullPath: '/fotografo'
+      preLoaderRoute: typeof FotografoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galerias/$gameId': {
+      id: '/galerias/$gameId'
+      path: '/galerias/$gameId'
+      fullPath: '/galerias/$gameId'
+      preLoaderRoute: typeof GaleriasGameIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  FotografoRoute: FotografoRoute,
+  GaleriasGameIdRoute: GaleriasGameIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
