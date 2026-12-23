@@ -41,7 +41,7 @@ export function LatestEventsCarousel({ games }: { games: Game[] }) {
 
   useEffect(() => {
     if (!playing || !api || eventCount < 2) return;
-    const timer = window.setInterval(() => api.scrollNext(), 5000);
+    const timer = window.setInterval(() => api.scrollNext(), 3000);
     return () => window.clearInterval(timer);
   }, [api, eventCount, playing]);
 
