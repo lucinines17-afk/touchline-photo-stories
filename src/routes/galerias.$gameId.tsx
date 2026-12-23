@@ -37,8 +37,9 @@ function GalleryPage() {
   const { gameId } = Route.useParams();
   const { games, championships, selectedPhotos, togglePhoto, setSelectionOpen } = useBodart();
   const [currentIndex, setCurrentIndex] = useState<number | null>(null);
-  const { data: game, isPending, error } = useQuery(galleryOptions(gameId));
-  if (isPending) return <p role="status" className="px-5 pt-32">Carregando galeria...</p>;
+  const query = useQuery(galleryOptions(gameId));
+  const game = query.data ?? Route.useLoaderData();
+  const error = query.error;
   if (error) return <p role="alert" className="px-5 pt-32">Não foi possível carregar as fotos. Atualize para tentar novamente.</p>;
 
   if (!game) {

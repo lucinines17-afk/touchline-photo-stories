@@ -3,9 +3,10 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import type { Game, Championship, Photo } from "@/data/bodart";
 
-export type Album = Database["public"]["Tables"]["albums"]["Row"];
+export type Album = Omit<Database["public"]["Tables"]["albums"]["Row"], "search_text">;
 export type AlbumPhoto = Database["public"]["Tables"]["album_photos"]["Row"];
 export type AlbumInput = Pick<Album, "title" | "home_team" | "away_team" | "championship" | "match_date" | "match_time" | "description">;
+export function editableAlbumFields(album:Album):AlbumInput {return {title:album.title,home_team:album.home_team,away_team:album.away_team,championship:album.championship,match_date:album.match_date,match_time:album.match_time,description:album.description};}
 export const albumFields = "id,title,home_team,away_team,championship,match_date,match_time,description,status,published_at,cover_path,photo_count,created_at,updated_at" as const;
 export const PAGE_SIZE = 24;
 

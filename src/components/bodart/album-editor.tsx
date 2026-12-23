@@ -9,13 +9,13 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { createAlbum, deletePhoto, saveAlbum, uploadAlbumPhotos } from "@/lib/admin";
-import { validateImage, type Album, type AlbumInput, type AlbumPhoto } from "@/lib/albums";
+import { editableAlbumFields, validateImage, type Album, type AlbumInput, type AlbumPhoto } from "@/lib/albums";
 import type { Photo } from "@/data/bodart";
 
 const empty:AlbumInput={title:"",home_team:"",away_team:"",championship:"",match_date:"",match_time:"",description:""};
 function LocalPreview({file}:{file:File}){const [url,setUrl]=useState("");useEffect(()=>{const next=URL.createObjectURL(file);setUrl(next);return()=>URL.revokeObjectURL(next);},[file]);return <img src={url || undefined} alt={file.name} className="aspect-[4/3] w-full object-cover"/>;}
 export function AlbumEditor({album,photos=[],rows=[]}:{album?:Album;photos?:Photo[];rows?:AlbumPhoto[]}){
-  const [input,setInput]=useState<AlbumInput>(album ?? empty);const [files,setFiles]=useState<File[]>([]);const [progress,setProgress]=useState(0);const [preview,setPreview]=useState(false);const [expanded,setExpanded]=useState<Photo|null>(null);
+  const [input,setInput]=useState<AlbumInput>(album ? editableAlbumFields(album) : empty);const [files,setFiles]=useState<File[]>([]);const [progress,setProgress]=useState(0);const [preview,setPreview]=useState(false);const [expanded,setExpanded]=useState<Photo|null>(null);
   const client=useQueryClient();const navigate=useNavigate();
   const refresh=()=>client.invalidateQueries({queryKey:["albums"]});
   const save=useMutation({mutationFn:async(status:"draft"|"published")=>{if(album){await saveAlbum(album.id,input,status,photos.length);return album.id;}return createAlbum(input);},onSuccess:async(id)=>{await refresh();toast.success(album ? "Álbum salvo" : "Rascunho criado. Agora envie suas fotos.");if(!album)await navigate({to:"/album/$albumId",params:{albumId:id}});},onError:(e)=>toast.error(e.message)});

@@ -1,11 +1,12 @@
 import { ArrowRight, ArrowUpRight, Camera, Check, Images, Search, Trophy, X } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 
 import { useBodart } from "@/components/bodart/bodart-provider";
 import { GameCard } from "@/components/bodart/game-card";
 import { formatGameDate, getFeaturedGame } from "@/data/bodart";
-import { publicAlbumsOptions, PAGE_SIZE } from "@/lib/albums";
+import { publicAlbumsOptions, championshipOptions, PAGE_SIZE } from "@/lib/albums";
 import { filterGames } from "@/lib/game-search";
 
 export const Route = createFileRoute("/")({
@@ -21,16 +22,23 @@ export const Route = createFileRoute("/")({
     ],
   }),
   loaderDeps: ({search}) => ({page:Math.max(0,Math.floor(search.page ?? 0)),q:search.q ?? "",championship:search.championship ?? ""}),
-  loader: ({ context, deps }) => context.queryClient.ensureQueryData(publicAlbumsOptions(deps.page,deps.q,deps.championship)),
+  loader: async ({ context, deps }) => { const [pageData, championships] = await Promise.all([context.queryClient.ensureQueryData(publicAlbumsOptions(deps.page,deps.q,deps.championship)), context.queryClient.ensureQueryData(championshipOptions())]); return {pageData, championships}; },
   errorComponent: () => <p className="px-5 pt-32">Não foi possível carregar os álbuns. Atualize para tentar novamente.</p>,
   notFoundComponent: () => <p className="px-5 pt-32">Página não encontrada.</p>,
   component: Index,
 });
 
 function Index() {
-  const { championships, games, loading, error, page, total, setPage } = useBodart();
+  const { page, setPage } = useBodart();
+  const loaded = Route.useLoaderData();
   const { q = "", championship = "" } = Route.useSearch();
   const navigate = Route.useNavigate();
+  const query = useQuery(publicAlbumsOptions(page,q,championship));
+  const championshipQuery = useQuery(championshipOptions());
+  const { games, total } = query.data ?? loaded.pageData;
+  const championships = championshipQuery.data ?? loaded.championships;
+  const loading = false;
+  const error = query.error ? "Não foi possível atualizar os álbuns. Tente novamente." : null;
   const featuredGame = getFeaturedGame(games);
   const filteredGames = games;
   const filtering = q.trim() !== "" || championship !== "";
