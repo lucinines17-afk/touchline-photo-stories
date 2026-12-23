@@ -1,6 +1,10 @@
 # BODART — tarefas atuais
 
-- [x] Aplicar identidade clara com detalhes dourados e foco no celular.
-- [x] Reorganizar início para buscar jogos, filtrar campeonatos e abrir álbuns.
-- [x] Manter seleção e painel funcionais, sem simular compras reais.
-- [x] Verificar busca, galerias, seleção e apresentação em celular e computador.
+- [ ] Conectar álbuns e fotos reais à Lovable Cloud, sem dados fictícios.
+- [ ] Proteger painel com autenticação e permissão exclusiva de administrador.
+- [ ] Criar perfil com nome e foto.
+- [ ] Implementar criação, edição, exclusão, rascunhos, prévia e publicação de álbuns.
+- [ ] Implementar envio múltiplo e exclusão individual de fotos.
+- [ ] Exibir publicados em Últimos eventos e galerias próprias.
+- [ ] Verificar segurança e uso pelo celular.
+- [ ] Conceder acesso ao administrador — aguardando e-mail informado pelo usuário.
