@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798051445604,
+      "tag": "0000_bodart_real_albums",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798051494057,
+      "tag": "0001_reserve_bodart_administrator",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798051717114,
+      "tag": "0002_album_search_and_empty_album_visibility",
+      "breakpoints": true
+    }
+  ]
 }

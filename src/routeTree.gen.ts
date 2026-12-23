@@ -10,13 +10,31 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AcessoNegadoRouteImport } from './routes/acesso-negado'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as FotografoRouteImport } from './routes/fotografo'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
+import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as GaleriasGameIdRouteImport } from './routes/galerias.$gameId'
+import { Route as AuthenticatedAlbumAlbumIdRouteImport } from './routes/_authenticated/album.$albumId'
+import { Route as AuthenticatedAlbumNovoRouteImport } from './routes/_authenticated/album.novo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcessoNegadoRoute = AcessoNegadoRouteImport.update({
+  id: '/acesso-negado',
+  path: '/acesso-negado',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -24,48 +42,151 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FotografoRoute = FotografoRouteImport.update({
   id: '/fotografo',
   path: '/fotografo',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
+  id: '/painel',
+  path: '/painel',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/callback',
+  path: '/callback',
+  getParentRoute: () => AuthRoute,
 } as any)
 const GaleriasGameIdRoute = GaleriasGameIdRouteImport.update({
   id: '/galerias/$gameId',
   path: '/galerias/$gameId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAlbumAlbumIdRoute =
+  AuthenticatedAlbumAlbumIdRouteImport.update({
+    id: '/album/$albumId',
+    path: '/album/$albumId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAlbumNovoRoute = AuthenticatedAlbumNovoRouteImport.update({
+  id: '/album/novo',
+  path: '/album/novo',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/acesso-negado': typeof AcessoNegadoRoute
   '/admin': typeof AdminRoute
+  '/auth': typeof AuthRouteWithChildren
   '/fotografo': typeof FotografoRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/painel': typeof AuthenticatedPainelRoute
+  '/perfil': typeof AuthenticatedPerfilRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/galerias/$gameId': typeof GaleriasGameIdRoute
+  '/album/$albumId': typeof AuthenticatedAlbumAlbumIdRoute
+  '/album/novo': typeof AuthenticatedAlbumNovoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/acesso-negado': typeof AcessoNegadoRoute
   '/admin': typeof AdminRoute
+  '/auth': typeof AuthRouteWithChildren
   '/fotografo': typeof FotografoRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/painel': typeof AuthenticatedPainelRoute
+  '/perfil': typeof AuthenticatedPerfilRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/galerias/$gameId': typeof GaleriasGameIdRoute
+  '/album/$albumId': typeof AuthenticatedAlbumAlbumIdRoute
+  '/album/novo': typeof AuthenticatedAlbumNovoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/acesso-negado': typeof AcessoNegadoRoute
   '/admin': typeof AdminRoute
+  '/auth': typeof AuthRouteWithChildren
   '/fotografo': typeof FotografoRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/painel': typeof AuthenticatedPainelRoute
+  '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/galerias/$gameId': typeof GaleriasGameIdRoute
+  '/_authenticated/album/$albumId': typeof AuthenticatedAlbumAlbumIdRoute
+  '/_authenticated/album/novo': typeof AuthenticatedAlbumNovoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/fotografo' | '/galerias/$gameId'
+  fullPaths:
+    | '/'
+    | '/acesso-negado'
+    | '/admin'
+    | '/auth'
+    | '/fotografo'
+    | '/reset-password'
+    | '/painel'
+    | '/perfil'
+    | '/auth/callback'
+    | '/galerias/$gameId'
+    | '/album/$albumId'
+    | '/album/novo'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/fotografo' | '/galerias/$gameId'
-  id: '__root__' | '/' | '/admin' | '/fotografo' | '/galerias/$gameId'
+  to:
+    | '/'
+    | '/acesso-negado'
+    | '/admin'
+    | '/auth'
+    | '/fotografo'
+    | '/reset-password'
+    | '/painel'
+    | '/perfil'
+    | '/auth/callback'
+    | '/galerias/$gameId'
+    | '/album/$albumId'
+    | '/album/novo'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/acesso-negado'
+    | '/admin'
+    | '/auth'
+    | '/fotografo'
+    | '/reset-password'
+    | '/_authenticated/painel'
+    | '/_authenticated/perfil'
+    | '/auth/callback'
+    | '/galerias/$gameId'
+    | '/_authenticated/album/$albumId'
+    | '/_authenticated/album/novo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AcessoNegadoRoute: typeof AcessoNegadoRoute
   AdminRoute: typeof AdminRoute
+  AuthRoute: typeof AuthRouteWithChildren
   FotografoRoute: typeof FotografoRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   GaleriasGameIdRoute: typeof GaleriasGameIdRoute
 }
 
@@ -78,11 +199,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acesso-negado': {
+      id: '/acesso-negado'
+      path: '/acesso-negado'
+      fullPath: '/acesso-negado'
+      preLoaderRoute: typeof AcessoNegadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin': {
       id: '/admin'
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fotografo': {
@@ -92,6 +234,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FotografoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/painel': {
+      id: '/_authenticated/painel'
+      path: '/painel'
+      fullPath: '/painel'
+      preLoaderRoute: typeof AuthenticatedPainelRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/perfil': {
+      id: '/_authenticated/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof AuthenticatedPerfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof AuthRoute
+    }
     '/galerias/$gameId': {
       id: '/galerias/$gameId'
       path: '/galerias/$gameId'
@@ -99,13 +269,58 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GaleriasGameIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/album/$albumId': {
+      id: '/_authenticated/album/$albumId'
+      path: '/album/$albumId'
+      fullPath: '/album/$albumId'
+      preLoaderRoute: typeof AuthenticatedAlbumAlbumIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/album/novo': {
+      id: '/_authenticated/album/novo'
+      path: '/album/novo'
+      fullPath: '/album/novo'
+      preLoaderRoute: typeof AuthenticatedAlbumNovoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
+  AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
+  AuthenticatedAlbumAlbumIdRoute: typeof AuthenticatedAlbumAlbumIdRoute
+  AuthenticatedAlbumNovoRoute: typeof AuthenticatedAlbumNovoRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedPainelRoute: AuthenticatedPainelRoute,
+  AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
+  AuthenticatedAlbumAlbumIdRoute: AuthenticatedAlbumAlbumIdRoute,
+  AuthenticatedAlbumNovoRoute: AuthenticatedAlbumNovoRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface AuthRouteChildren {
+  AuthCallbackRoute: typeof AuthCallbackRoute
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthCallbackRoute: AuthCallbackRoute,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AcessoNegadoRoute: AcessoNegadoRoute,
   AdminRoute: AdminRoute,
+  AuthRoute: AuthRouteWithChildren,
   FotografoRoute: FotografoRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   GaleriasGameIdRoute: GaleriasGameIdRoute,
 }
 export const routeTree = rootRouteImport

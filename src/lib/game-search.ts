@@ -9,7 +9,7 @@ export function filterGames(games: Game[], championships: Championship[], query:
   return games.filter((game) => {
     if (championshipId && game.championshipId !== championshipId) return false;
     const championship = championships.find((item) => item.id === game.championshipId);
-    const text = normalize(`${game.home} ${game.away} ${championship?.name ?? ""} ${game.venue}`);
+    const text = normalize(`${game.title ?? ""} ${game.home} ${game.away} ${championship?.name ?? ""} ${game.venue}`);
     return terms.every((term) => text.includes(term));
   });
 }

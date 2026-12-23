@@ -1,0 +1,6 @@
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { checkAdmin, adminAlbumOptions } from "@/lib/admin";
+import { AlbumEditor } from "@/components/bodart/album-editor";
+export const Route=createFileRoute("/_authenticated/album/$albumId")({beforeLoad:async()=>{if(!await checkAdmin())throw redirect({to:"/acesso-negado"});},loader:({context,params})=>context.queryClient.ensureQueryData(adminAlbumOptions(params.albumId)),head:()=>({meta:[{title:"Editar álbum | BODART"},{name:"description",content:"Edite e publique sua cobertura esportiva."},{name:"robots",content:"noindex"},{property:"og:title",content:"Editar álbum BODART"},{property:"og:description",content:"Administração de álbuns."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),errorComponent:()=> <p className="px-5 pt-32">Não foi possível abrir este álbum. Atualize ou volte ao painel.</p>,notFoundComponent:()=> <p className="px-5 pt-32">Álbum não encontrado.</p>,component:Editor});
+function Editor(){const {albumId}=Route.useParams();const {data}=useSuspenseQuery(adminAlbumOptions(albumId));return <AlbumEditor key={albumId} album={data.album} photos={data.photos} rows={data.rows}/>;}

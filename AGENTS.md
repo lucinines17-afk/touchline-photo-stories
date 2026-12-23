@@ -31,5 +31,7 @@ use the editor.
 
 ## BODART architecture
 
-- Keep this phase frontend-only: `BodartProvider` owns the fictional championships, games, uploads and photo selection in memory so every public page and the admin reflect the same session without real payments or persistence.
+- Store albums, photo metadata and profiles in Lovable Cloud; keep only athlete photo selection in memory, because published galleries must persist across sessions.
+- Keep image buckets private and authorize album/image CRUD through database and storage RLS using protected user_roles; anonymous readers may access only published albums and their images, because route guards alone do not protect data.
+- Keep protected administration routes under _authenticated and reserve administrator assignment for verified email identities stored in admin_accounts, because users must never grant themselves roles.
 

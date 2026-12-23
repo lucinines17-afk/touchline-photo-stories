@@ -31,7 +31,7 @@ export function SiteFooter() {
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t pt-6 text-[0.65rem] uppercase tracking-[0.15em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 BODART. Todos os direitos reservados.</p>
-          <p>Imagens e informações demonstrativas</p>
+          <p>Fotografia esportiva · BODART</p>
         </div>
       </div>
     </footer>

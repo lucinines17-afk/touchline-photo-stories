@@ -1,5 +1,7 @@
 import { ArrowUpRight, Images, Menu, Settings2, Trophy } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { accountOptions } from "@/lib/account";
 import { useState } from "react";
 import bodartLogo from "@/assets/bodart-sport-logo.png.asset.json";
 
@@ -32,6 +34,7 @@ export function Brand() {
 export function SiteHeader() {
   const { selectedPhotos, setSelectionOpen } = useBodart();
   const [menuOpen, setMenuOpen] = useState(false);
+  const account = useQuery(accountOptions());
 
   return (
     <>
@@ -74,8 +77,8 @@ export function SiteHeader() {
             variant="outline"
             className="hidden h-10 rounded-none border-input bg-transparent px-4 text-xs uppercase tracking-wider md:inline-flex"
           >
-            <Link to="/admin">
-              <Settings2 className="size-4" /> Painel
+            <Link to={account.data ? "/painel" : "/auth"}>
+              <Settings2 className="size-4" /> {account.data ? "Painel" : "Entrar"}
             </Link>
           </Button>
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
@@ -104,11 +107,12 @@ export function SiteHeader() {
                   </SheetClose>
                 ))}
                 <SheetClose asChild>
-                  <Link to="/admin" className="group flex items-center justify-between border-b py-5">
-                    <span className="display-type text-3xl">Painel</span>
+                  <Link to={account.data ? "/painel" : "/auth"} className="group flex items-center justify-between border-b py-5">
+                    <span className="display-type text-3xl">{account.data ? "Painel" : "Entrar"}</span>
                     <ArrowUpRight className="size-5" />
                   </Link>
                 </SheetClose>
+                {account.data ? <SheetClose asChild><Link to="/perfil" className="flex min-h-14 items-center border-b text-lg font-semibold">Minha conta</Link></SheetClose> : null}
               </nav>
                <p className="absolute bottom-6 left-6 text-xs text-muted-foreground">Seu jogo. Suas fotos.</p>
             </SheetContent>

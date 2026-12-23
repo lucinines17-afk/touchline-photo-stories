@@ -21,7 +21,7 @@ export function GameCard({ game }: { game: Game }) {
         <div className="p-3 sm:p-5">
           <p className="text-[0.6rem] text-muted-foreground sm:text-xs">{formatGameDate(game.date)}</p>
           <h3 className="mt-2 min-h-14 text-sm font-bold leading-5 sm:text-lg sm:leading-6">{game.home} <span className="text-brand">×</span> {game.away}</h3>
-          <p className="mt-2 inline-flex items-center gap-1.5 text-[0.6rem] text-muted-foreground sm:text-xs"><Camera className="size-3.5 shrink-0" /> {game.photos.length} fotos</p>
+          <p className="mt-2 inline-flex items-center gap-1.5 text-[0.6rem] text-muted-foreground sm:text-xs"><Camera className="size-3.5 shrink-0" /> {(game.photoCount ?? game.photos.length)} fotos</p>
           <span className="mt-3 flex min-h-11 items-center justify-between gap-1 border-t pt-2 text-[0.65rem] font-bold sm:text-xs">Ver galeria <ArrowUpRight className="size-4 shrink-0 text-brand" /></span>
         </div>
       </Link>

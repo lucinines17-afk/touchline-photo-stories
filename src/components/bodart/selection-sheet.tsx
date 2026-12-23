@@ -55,7 +55,7 @@ export function SelectionSheet() {
                 handleOpenChange(false);
               }}
             >
-              Concluir demonstração
+              Fechar revisão
             </Button>
           </div>
         ) : selectedPhotos.length === 0 ? (

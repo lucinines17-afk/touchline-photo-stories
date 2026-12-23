@@ -1,0 +1,4 @@
+import { queryOptions } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+export function accountOptions(){return queryOptions({queryKey:["account"],queryFn:async()=>{const {data}=await supabase.auth.getUser();return data.user;},retry:false});}
+export function profileOptions(){return queryOptions({queryKey:["profile"],queryFn:async()=>{const {data:auth}=await supabase.auth.getUser();if(!auth.user)throw new Error("Entre na sua conta.");const {data,error}=await supabase.from("profiles").select("id,display_name,avatar_path").eq("id",auth.user.id).single();if(error)throw error;let avatar="";if(data.avatar_path){const signed=await supabase.storage.from("profile-photos").createSignedUrl(data.avatar_path,3600);if(signed.error)throw signed.error;avatar=signed.data.signedUrl;}return {...data,avatar};}});}

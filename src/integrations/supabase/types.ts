@@ -14,16 +14,170 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      admin_accounts: {
+        Row: {
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+        }
+        Update: {
+          email?: string
+        }
+        Relationships: []
+      }
+      album_photos: {
+        Row: {
+          album_id: string
+          created_at: string
+          filename: string
+          id: string
+          storage_path: string
+        }
+        ComputedFields: never
+        Insert: {
+          album_id: string
+          created_at?: string
+          filename: string
+          id?: string
+          storage_path: string
+        }
+        Update: {
+          album_id?: string
+          created_at?: string
+          filename?: string
+          id?: string
+          storage_path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "album_photos_album_id_fkey"
+            columns: ["album_id"]
+            isOneToOne: false
+            referencedRelation: "albums"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      albums: {
+        Row: {
+          away_team: string
+          championship: string
+          cover_path: string | null
+          created_at: string
+          description: string
+          home_team: string
+          id: string
+          match_date: string
+          match_time: string
+          photo_count: number
+          published_at: string | null
+          search_text: string | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          away_team: string
+          championship: string
+          cover_path?: string | null
+          created_at?: string
+          description?: string
+          home_team: string
+          id?: string
+          match_date: string
+          match_time: string
+          photo_count?: number
+          published_at?: string | null
+          search_text?: never
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          away_team?: string
+          championship?: string
+          cover_path?: string | null
+          created_at?: string
+          description?: string
+          home_team?: string
+          id?: string
+          match_date?: string
+          match_time?: string
+          photo_count?: number
+          published_at?: string | null
+          search_text?: never
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_path: string | null
+          created_at: string
+          display_name: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_path?: string | null
+          created_at?: string
+          display_name?: string
+          id: string
+        }
+        Update: {
+          avatar_path?: string | null
+          created_at?: string
+          display_name?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      published_championships: {
+        Row: {
+          album_count: number | null
+          championship: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +304,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

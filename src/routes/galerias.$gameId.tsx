@@ -1,5 +1,7 @@
 import { ArrowLeft, ArrowRight, Camera, Check, ChevronLeft, ChevronRight, Images, MapPin, Plus } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { galleryOptions } from "@/lib/albums";
 import { useState } from "react";
 
 import { useBodart } from "@/components/bodart/bodart-provider";
@@ -25,6 +27,9 @@ export const Route = createFileRoute("/galerias/$gameId")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: ({ context, params }) => context.queryClient.ensureQueryData(galleryOptions(params.gameId)),
+  errorComponent: () => <p className="px-5 pt-32">Não foi possível carregar a galeria. Atualize para tentar novamente.</p>,
+  notFoundComponent: () => <p className="px-5 pt-32">Galeria não encontrada.</p>,
   component: GalleryPage,
 });
 
@@ -32,7 +37,9 @@ function GalleryPage() {
   const { gameId } = Route.useParams();
   const { games, championships, selectedPhotos, togglePhoto, setSelectionOpen } = useBodart();
   const [currentIndex, setCurrentIndex] = useState<number | null>(null);
-  const game = games.find((item) => item.id === gameId);
+  const { data: game, isPending, error } = useQuery(galleryOptions(gameId));
+  if (isPending) return <p role="status" className="px-5 pt-32">Carregando galeria...</p>;
+  if (error) return <p role="alert" className="px-5 pt-32">Não foi possível carregar as fotos. Atualize para tentar novamente.</p>;
 
   if (!game) {
     return (
@@ -76,6 +83,7 @@ function GalleryPage() {
           <Link to="/" hash="jogos" className="mb-6 inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground">
             <ArrowLeft className="size-4" /> Voltar para jogos
           </Link>
+          {game.description ? <p className="mb-6 max-w-2xl whitespace-pre-wrap text-sm leading-7 text-muted-foreground">{game.description}</p> : null}
           <div className="grid gap-9 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <div className="mb-5 flex flex-wrap items-center gap-3 text-[0.65rem] uppercase tracking-[0.15em] text-muted-foreground">
@@ -91,7 +99,7 @@ function GalleryPage() {
                 <span className="block">{game.away}</span>
               </h1>
               <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-xs text-muted-foreground">
-                <span>{formatGameDate(game.date)}</span>
+                <span>{formatGameDate(game.date)} · {game.time}</span>
                 <span className="inline-flex items-center gap-1.5"><MapPin className="size-4" />{game.venue}</span>
                 <span className="inline-flex items-center gap-1.5"><Camera className="size-4" />{game.photos.length} fotografias</span>
               </div>
@@ -113,7 +121,7 @@ function GalleryPage() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="mb-7 flex flex-col gap-3 border-b pb-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <p>{selectedInGame.length} de {game.photos.length} fotos selecionadas neste jogo</p>
-            <p className="uppercase tracking-[0.12em]">Prévias demonstrativas com marca d’água</p>
+            <p className="uppercase tracking-[0.12em]">Prévias com marca d’água</p>
           </div>
           {game.photos.length > 0 ? (
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
@@ -125,8 +133,8 @@ function GalleryPage() {
             <div className="flex min-h-80 flex-col items-center justify-center border border-dashed text-center">
               <Camera className="mb-5 size-10 text-muted-foreground" strokeWidth={1.2} />
               <h2 className="display-type text-4xl">Galeria em preparação</h2>
-              <p className="mt-3 max-w-sm text-sm leading-7 text-muted-foreground">As fotografias deste jogo ainda não foram adicionadas. Use o painel demonstrativo para incluir imagens.</p>
-              <Link to="/admin" search={{ tab: "photos" }} className="mt-6 bg-primary px-5 py-3 text-xs font-bold uppercase tracking-wider text-primary-foreground">Adicionar fotografias</Link>
+              <p className="mt-3 max-w-sm text-sm leading-7 text-muted-foreground">As fotografias deste jogo ainda não foram adicionadas. Aguarde a próxima atualização do álbum.</p>
+              
             </div>
           )}
         </div>

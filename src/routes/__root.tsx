@@ -17,6 +17,7 @@ import { BodartProvider } from "@/components/bodart/bodart-provider";
 import { SelectionSheet } from "@/components/bodart/selection-sheet";
 import { SiteFooter } from "@/components/bodart/site-footer";
 import { SiteHeader } from "@/components/bodart/site-header";
+import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -125,6 +126,15 @@ function ScrollManager() {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      void router.invalidate();
+      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>

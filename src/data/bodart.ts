@@ -16,6 +16,10 @@ export type Photo = {
 };
 
 export type Game = {
+  title?: string;
+  description?: string;
+  time?: string;
+  photoCount?: number;
   id: string;
   championshipId: string;
   home: string;
@@ -206,7 +210,7 @@ export const initialGames: Game[] = [
 ];
 
 export function getFeaturedGame(games: Game[]) {
-  return games.find((game) => game.photos.length > 0);
+  return games.find((game) => (game.photoCount ?? game.photos.length) > 0);
 }
 
 export function formatGameDate(date: string) {

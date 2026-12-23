@@ -7,4 +7,4 @@
 - [ ] Implementar envio múltiplo e exclusão individual de fotos.
 - [ ] Exibir publicados em Últimos eventos e galerias próprias.
 - [ ] Verificar segurança e uso pelo celular.
-- [ ] Conceder acesso ao administrador — aguardando e-mail informado pelo usuário.
+- [ ] Conceder acesso ao administrador — reservado para lucinines17@gmail.com; aguardando cadastro e confirmação da conta.
