@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { useBodart } from "@/components/bodart/bodart-provider";
 import { GameCard } from "@/components/bodart/game-card";
-import { formatGameDate } from "@/data/bodart";
+import { formatGameDate, getFeaturedGame, images } from "@/data/bodart";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,14 +21,16 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { championships, games } = useBodart();
-  const featuredGame = games[0];
+  const featuredGame = getFeaturedGame(games);
 
   return (
     <>
       <section className="relative flex min-h-[760px] items-center overflow-hidden pt-[72px] lg:min-h-[900px] lg:h-[100svh]">
         <img
-          src="/images/hero-football.jpg"
-          alt="Jogador de futebol em uma finalização sob as luzes do estádio"
+          src={featuredGame?.cover ?? images.hero}
+          alt={featuredGame ? `Fotografia da partida ${featuredGame.home} x ${featuredGame.away}` : "Fotografia esportiva BODART"}
+          width={1536}
+          height={1024}
           fetchPriority="high"
           className="absolute inset-0 size-full object-cover object-[68%_center]"
         />

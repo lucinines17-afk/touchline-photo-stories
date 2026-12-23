@@ -205,6 +205,10 @@ export const initialGames: Game[] = [
   },
 ];
 
+export function getFeaturedGame(games: Game[]) {
+  return games.find((game) => game.photos.length > 0);
+}
+
 export function formatGameDate(date: string) {
   return new Intl.DateTimeFormat("pt-BR", {
     day: "2-digit",
