@@ -1,6 +1,7 @@
-import { Aperture, ArrowUpRight, Images, Menu, Settings2, Trophy } from "lucide-react";
+import { ArrowUpRight, Images, Menu, Settings2, Trophy } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
+import bodartLogo from "@/assets/bodart-sport-logo.png.asset.json";
 
 import { useBodart } from "@/components/bodart/bodart-provider";
 import { Button } from "@/components/ui/button";
@@ -22,7 +23,7 @@ const navigation = [
 export function Brand() {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <Aperture className="size-5 text-brand" strokeWidth={1.5} />
+      <img src={bodartLogo.url} alt="Logo BODART SPORT" width={56} height={56} className="size-14 shrink-0 rounded-md object-contain" fetchPriority="high" />
       <span className="display-type text-[1.65rem] leading-none tracking-[0.12em]">Bodart</span>
     </span>
   );
