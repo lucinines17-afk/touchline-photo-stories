@@ -22,6 +22,13 @@
       "when": 1798051717114,
       "tag": "0002_album_search_and_empty_album_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798070732155,
+      "tag": "0003_photo_orders_manual_pix",
+      "breakpoints": true
     }
   ]
 }

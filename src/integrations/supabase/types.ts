@@ -33,6 +33,7 @@ export type Database = {
           created_at: string
           filename: string
           id: string
+          original_path: string | null
           storage_path: string
         }
         ComputedFields: never
@@ -41,6 +42,7 @@ export type Database = {
           created_at?: string
           filename: string
           id?: string
+          original_path?: string | null
           storage_path: string
         }
         Update: {
@@ -48,6 +50,7 @@ export type Database = {
           created_at?: string
           filename?: string
           id?: string
+          original_path?: string | null
           storage_path?: string
         }
         Relationships: [
@@ -115,6 +118,189 @@ export type Database = {
         }
         Relationships: []
       }
+      cart_items: {
+        Row: {
+          cart_id: string
+          created_at: string
+          id: string
+          photo_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cart_id: string
+          created_at?: string
+          id?: string
+          photo_id: string
+        }
+        Update: {
+          cart_id?: string
+          created_at?: string
+          id?: string
+          photo_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cart_items_cart_id_fkey"
+            columns: ["cart_id"]
+            isOneToOne: false
+            referencedRelation: "carts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cart_items_photo_id_fkey"
+            columns: ["photo_id"]
+            isOneToOne: false
+            referencedRelation: "album_photos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      carts: {
+        Row: {
+          created_at: string
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "carts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_items: {
+        Row: {
+          album_id: string
+          album_title: string
+          created_at: string
+          filename: string
+          id: string
+          order_id: string
+          original_path: string
+          photo_id: string
+          preview_path: string
+          unit_price_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          album_id: string
+          album_title: string
+          created_at?: string
+          filename: string
+          id?: string
+          order_id: string
+          original_path: string
+          photo_id: string
+          preview_path: string
+          unit_price_cents: number
+        }
+        Update: {
+          album_id?: string
+          album_title?: string
+          created_at?: string
+          filename?: string
+          id?: string
+          order_id?: string
+          original_path?: string
+          photo_id?: string
+          preview_path?: string
+          unit_price_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_album_id_fkey"
+            columns: ["album_id"]
+            isOneToOne: false
+            referencedRelation: "albums"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_photo_id_fkey"
+            columns: ["photo_id"]
+            isOneToOne: false
+            referencedRelation: "album_photos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          cpf: string
+          created_at: string
+          full_name: string
+          id: string
+          order_number: number
+          phone: string
+          photo_count: number
+          pix_key_snapshot: string
+          status: Database["public"]["Enums"]["photo_order_status"]
+          total_cents: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cpf: string
+          created_at?: string
+          full_name: string
+          id?: string
+          order_number?: number
+          phone: string
+          photo_count: number
+          pix_key_snapshot: string
+          status?: Database["public"]["Enums"]["photo_order_status"]
+          total_cents: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          cpf?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          order_number?: number
+          phone?: string
+          photo_count?: number
+          pix_key_snapshot?: string
+          status?: Database["public"]["Enums"]["photo_order_status"]
+          total_cents?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_path: string | null
@@ -134,6 +320,25 @@ export type Database = {
           created_at?: string
           display_name?: string
           id?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          id: number
+          pix_key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          pix_key?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: number
+          pix_key?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -168,6 +373,29 @@ export type Database = {
       }
     }
     Functions: {
+      create_photo_order: {
+        Args: { p_cpf: string; p_full_name: string; p_phone: string }
+        Returns: {
+          cpf: string
+          created_at: string
+          full_name: string
+          id: string
+          order_number: number
+          phone: string
+          photo_count: number
+          pix_key_snapshot: string
+          status: Database["public"]["Enums"]["photo_order_status"]
+          total_cents: number
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "orders"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -175,9 +403,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_valid_cpf: { Args: { value: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin"
+      photo_order_status:
+        | "waiting_payment"
+        | "under_review"
+        | "payment_approved"
+        | "payment_rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -306,6 +540,12 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin"],
+      photo_order_status: [
+        "waiting_payment",
+        "under_review",
+        "payment_approved",
+        "payment_rejected",
+      ],
     },
   },
 } as const
