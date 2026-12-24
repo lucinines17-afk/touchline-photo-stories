@@ -1,5 +1,13 @@
 # BODART — tarefas atuais
 
+- [x] Verificar a troca automática do carrossel a cada 3 segundos.
+- [x] Analisar e preservar a estrutura atual para integrar as compras.
+- [ ] Implementar carrinho persistente com fotos a R$ 12, sem duplicação.
+- [ ] Implementar identificação do cliente, pedido único e Pix manual com chave administrável.
+- [ ] Criar gestão administrativa de pedidos e status, com aprovação exclusiva do administrador.
+- [ ] Proteger originais e liberar downloads somente após aprovação manual.
+- [ ] Criar Minhas compras com pedidos e downloads do próprio cliente.
+- [ ] Verificar compra, aprovação e downloads no celular e no computador.
 - [x] Substituir a capa institucional pelo carrossel automático de Últimos eventos e verificar celular e computador.
 - [x] Conectar álbuns e fotos reais à Lovable Cloud, sem dados fictícios.
 - [x] Proteger painel com autenticação e permissão exclusiva de administrador.
