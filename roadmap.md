@@ -3,6 +3,7 @@
 - [x] Verificar a troca automática do carrossel a cada 3 segundos.
 - [x] Analisar e preservar a estrutura atual para integrar as compras.
 - [ ] Implementar carrinho persistente com fotos a R$ 12, sem duplicação.
+- [x] Cadastrar a chave Pix informada: 27996616183.
 - [ ] Implementar identificação do cliente, pedido único e Pix manual com chave administrável.
 - [ ] Criar gestão administrativa de pedidos e status, com aprovação exclusiva do administrador.
 - [ ] Proteger originais e liberar downloads somente após aprovação manual.

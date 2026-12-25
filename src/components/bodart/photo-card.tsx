@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import type { Photo } from "@/data/bodart";
 
 export function PhotoCard({ photo, onOpen }: { photo: Photo; onOpen: () => void }) {
-  const { selectedPhotos, togglePhoto } = useBodart();
+  const { selectedPhotos, togglePhoto, cartItems } = useBodart();
+  const added = cartItems.some(item => item.photoId === photo.id);
   const selected = selectedPhotos.some((item) => item.id === photo.id);
 
   return (
@@ -34,11 +35,12 @@ export function PhotoCard({ photo, onOpen }: { photo: Photo; onOpen: () => void 
         variant={selected ? "default" : "secondary"}
         size="sm"
         className="h-11 w-full rounded-none text-[0.65rem] uppercase tracking-wider"
+        disabled={added}
         onClick={() => togglePhoto(photo)}
         aria-pressed={selected}
       >
         {selected ? <Check /> : <Plus />}
-        {selected ? "Selecionada" : "Selecionar"}
+        {added ? "No carrinho" : selected ? "Selecionada" : "Selecionar · R$ 12"}
       </Button>
     </article>
   );

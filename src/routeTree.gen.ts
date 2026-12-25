@@ -16,12 +16,15 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as FotografoRouteImport } from './routes/fotografo'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedCarrinhoRouteImport } from './routes/_authenticated/carrinho'
+import { Route as AuthenticatedComprasRouteImport } from './routes/_authenticated/compras'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as GaleriasGameIdRouteImport } from './routes/galerias.$gameId'
 import { Route as AuthenticatedAlbumAlbumIdRouteImport } from './routes/_authenticated/album.$albumId'
 import { Route as AuthenticatedAlbumNovoRouteImport } from './routes/_authenticated/album.novo'
+import { Route as AuthenticatedPedidoOrderIdRouteImport } from './routes/_authenticated/pedido.$orderId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -57,6 +60,16 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedCarrinhoRoute = AuthenticatedCarrinhoRouteImport.update({
+  id: '/carrinho',
+  path: '/carrinho',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedComprasRoute = AuthenticatedComprasRouteImport.update({
+  id: '/compras',
+  path: '/compras',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
   id: '/painel',
   path: '/painel',
@@ -88,6 +101,12 @@ const AuthenticatedAlbumNovoRoute = AuthenticatedAlbumNovoRouteImport.update({
   path: '/album/novo',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPedidoOrderIdRoute =
+  AuthenticatedPedidoOrderIdRouteImport.update({
+    id: '/pedido/$orderId',
+    path: '/pedido/$orderId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -96,12 +115,15 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRouteWithChildren
   '/fotografo': typeof FotografoRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/carrinho': typeof AuthenticatedCarrinhoRoute
+  '/compras': typeof AuthenticatedComprasRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/galerias/$gameId': typeof GaleriasGameIdRoute
   '/album/$albumId': typeof AuthenticatedAlbumAlbumIdRoute
   '/album/novo': typeof AuthenticatedAlbumNovoRoute
+  '/pedido/$orderId': typeof AuthenticatedPedidoOrderIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -110,12 +132,15 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRouteWithChildren
   '/fotografo': typeof FotografoRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/carrinho': typeof AuthenticatedCarrinhoRoute
+  '/compras': typeof AuthenticatedComprasRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/galerias/$gameId': typeof GaleriasGameIdRoute
   '/album/$albumId': typeof AuthenticatedAlbumAlbumIdRoute
   '/album/novo': typeof AuthenticatedAlbumNovoRoute
+  '/pedido/$orderId': typeof AuthenticatedPedidoOrderIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -126,12 +151,15 @@ export interface FileRoutesById {
   '/auth': typeof AuthRouteWithChildren
   '/fotografo': typeof FotografoRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/carrinho': typeof AuthenticatedCarrinhoRoute
+  '/_authenticated/compras': typeof AuthenticatedComprasRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/galerias/$gameId': typeof GaleriasGameIdRoute
   '/_authenticated/album/$albumId': typeof AuthenticatedAlbumAlbumIdRoute
   '/_authenticated/album/novo': typeof AuthenticatedAlbumNovoRoute
+  '/_authenticated/pedido/$orderId': typeof AuthenticatedPedidoOrderIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -142,12 +170,15 @@ export interface FileRouteTypes {
     | '/auth'
     | '/fotografo'
     | '/reset-password'
+    | '/carrinho'
+    | '/compras'
     | '/painel'
     | '/perfil'
     | '/auth/callback'
     | '/galerias/$gameId'
     | '/album/$albumId'
     | '/album/novo'
+    | '/pedido/$orderId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -156,12 +187,15 @@ export interface FileRouteTypes {
     | '/auth'
     | '/fotografo'
     | '/reset-password'
+    | '/carrinho'
+    | '/compras'
     | '/painel'
     | '/perfil'
     | '/auth/callback'
     | '/galerias/$gameId'
     | '/album/$albumId'
     | '/album/novo'
+    | '/pedido/$orderId'
   id:
     | '__root__'
     | '/'
@@ -171,12 +205,15 @@ export interface FileRouteTypes {
     | '/auth'
     | '/fotografo'
     | '/reset-password'
+    | '/_authenticated/carrinho'
+    | '/_authenticated/compras'
     | '/_authenticated/painel'
     | '/_authenticated/perfil'
     | '/auth/callback'
     | '/galerias/$gameId'
     | '/_authenticated/album/$albumId'
     | '/_authenticated/album/novo'
+    | '/_authenticated/pedido/$orderId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -241,6 +278,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/carrinho': {
+      id: '/_authenticated/carrinho'
+      path: '/carrinho'
+      fullPath: '/carrinho'
+      preLoaderRoute: typeof AuthenticatedCarrinhoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/compras': {
+      id: '/_authenticated/compras'
+      path: '/compras'
+      fullPath: '/compras'
+      preLoaderRoute: typeof AuthenticatedComprasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/painel': {
       id: '/_authenticated/painel'
       path: '/painel'
@@ -283,21 +334,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAlbumNovoRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/pedido/$orderId': {
+      id: '/_authenticated/pedido/$orderId'
+      path: '/pedido/$orderId'
+      fullPath: '/pedido/$orderId'
+      preLoaderRoute: typeof AuthenticatedPedidoOrderIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCarrinhoRoute: typeof AuthenticatedCarrinhoRoute
+  AuthenticatedComprasRoute: typeof AuthenticatedComprasRoute
   AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
   AuthenticatedAlbumAlbumIdRoute: typeof AuthenticatedAlbumAlbumIdRoute
   AuthenticatedAlbumNovoRoute: typeof AuthenticatedAlbumNovoRoute
+  AuthenticatedPedidoOrderIdRoute: typeof AuthenticatedPedidoOrderIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCarrinhoRoute: AuthenticatedCarrinhoRoute,
+  AuthenticatedComprasRoute: AuthenticatedComprasRoute,
   AuthenticatedPainelRoute: AuthenticatedPainelRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
   AuthenticatedAlbumAlbumIdRoute: AuthenticatedAlbumAlbumIdRoute,
   AuthenticatedAlbumNovoRoute: AuthenticatedAlbumNovoRoute,
+  AuthenticatedPedidoOrderIdRoute: AuthenticatedPedidoOrderIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

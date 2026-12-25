@@ -36,7 +36,7 @@ export const addPhotosToCartFn = createServerFn({ method: "POST" })
 
     const { data: cart, error: cartError } = await context.supabase
       .from("carts")
-      .upsert({ user_id: context.user.id }, { onConflict: "user_id" })
+      .upsert({ user_id: context.userId }, { onConflict: "user_id" })
       .select("id")
       .single();
     if (cartError) throw cartError;
@@ -57,7 +57,7 @@ export const removePhotoFromCartFn = createServerFn({ method: "POST" })
     const { data: cart, error: cartError } = await context.supabase
       .from("carts")
       .select("id")
-      .eq("user_id", context.user.id)
+      .eq("user_id", context.userId)
       .maybeSingle();
     if (cartError) throw cartError;
     if (cart) {
@@ -78,7 +78,7 @@ export const clearCartFn = createServerFn({ method: "POST" })
     const { error } = await context.supabase
       .from("carts")
       .delete()
-      .eq("user_id", context.user.id);
+      .eq("user_id", context.userId);
     if (error) throw error;
     return { cleared: true };
   });
@@ -115,6 +115,7 @@ export const createOrderDownloadsFn = createServerFn({ method: "POST" })
       .from("orders")
       .select("id, status")
       .eq("id", data.orderId)
+      .eq("user_id", context.userId)
       .single();
     if (orderError) throw orderError;
     if (order.status !== "payment_approved") {

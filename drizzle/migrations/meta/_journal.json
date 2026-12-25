@@ -29,6 +29,13 @@
       "when": 1798070732155,
       "tag": "0003_photo_orders_manual_pix",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798159686679,
+      "tag": "0004_harden_photo_order_access",
+      "breakpoints": true
     }
   ]
 }

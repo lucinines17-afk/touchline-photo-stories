@@ -31,7 +31,9 @@ use the editor.
 
 ## BODART architecture
 
-- Store albums, photo metadata and profiles in Lovable Cloud; keep only athlete photo selection in memory, because published galleries must persist across sessions.
+- Store albums, photo metadata and profiles in Lovable Cloud; store authenticated carts and manual-Pix orders in Lovable Cloud, keeping only pending photo selection in memory, because published galleries must persist across sessions.
 - Keep image buckets private and authorize album/image CRUD through database and storage RLS using protected user_roles; anonymous readers may access only published albums and their images, because route guards alone do not protect data.
 - Keep protected administration routes under _authenticated and reserve administrator assignment for verified email identities stored in admin_accounts, because users must never grant themselves roles.
 
+
+- Keep watermarked previews and private originals in separate buckets; order creation computes prices in PostgreSQL and original downloads require the owning customer and manual approval, because public galleries must never expose originals.

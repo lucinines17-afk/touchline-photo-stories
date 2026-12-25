@@ -130,7 +130,7 @@ async function fetchCart(): Promise<CartItem[]> {
   if (photosError) throw photosError;
   if (!photos.length) return [];
 
-  const signedPhotos = await signPhotos(photos);
+  const urls = await signPhotos(photos.map(photo => photo.storage_path));
   const albumIds = [...new Set(photos.map((photo) => photo.album_id))];
   const { data: albums, error: albumsError } = await supabase
     .from("albums")
@@ -138,7 +138,7 @@ async function fetchCart(): Promise<CartItem[]> {
     .in("id", albumIds);
   if (albumsError) throw albumsError;
   const albumsById = new Map(albums.map((album) => [album.id, album.title]));
-  const photosById = new Map(signedPhotos.map((photo) => [photo.id, photo]));
+  const photosById = new Map(photos.map((photo) => [photo.id, photo]));
 
   return items.flatMap((item) => {
     const photo = photosById.get(item.photo_id);
@@ -149,7 +149,7 @@ async function fetchCart(): Promise<CartItem[]> {
       albumId: photo.album_id,
       albumTitle: albumsById.get(photo.album_id) ?? "Álbum",
       filename: photo.filename,
-      src: photo.src,
+      src: urls.get(photo.storage_path) ?? "",
       unitPriceCents: PHOTO_PRICE_CENTS,
     }];
   });
@@ -191,19 +191,21 @@ function mapOrder(row: {
 }
 
 async function fetchOrders(admin: boolean): Promise<Order[]> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error("Entre na sua conta.");
   const rows = [];
   let from = 0;
   const pageSize = 100;
   while (true) {
-    const { data, error } = await supabase
-      .from("orders")
-      .select("*")
+    let query = supabase.from("orders").select("*");
+    if (!admin) query = query.eq("user_id", user.id);
+    const { data, error } = await query
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
       .range(from, from + pageSize - 1);
     if (error) throw error;
     rows.push(...data);
-    if (data.length < pageSize) break;
+    if (!data.length) break;
     from += data.length;
   }
   return rows.map(mapOrder);
@@ -229,13 +231,10 @@ async function fetchOrder(id: string): Promise<OrderWithItems> {
     .order("created_at", { ascending: true })
     .order("id", { ascending: true });
   if (itemsError) throw itemsError;
-  const signedItems = await signPhotos(items.map((item) => ({
-    ...item,
-    storage_path: item.preview_path,
-  })));
+  const urls = await signPhotos(items.map(item => item.preview_path));
   return {
     ...mapOrder(order),
-    items: signedItems.map((item) => ({
+    items: items.map((item) => ({
       id: item.id,
       photoId: item.photo_id,
       albumId: item.album_id,
@@ -244,7 +243,7 @@ async function fetchOrder(id: string): Promise<OrderWithItems> {
       filename: item.filename,
       albumTitle: item.album_title,
       unitPriceCents: item.unit_price_cents,
-      src: item.src,
+      src: urls.get(item.preview_path) ?? "",
     })),
   };
 }
@@ -267,6 +266,7 @@ export const pixKeyOptions = () =>
   });
 
 export async function savePixKey(pixKey: string) {
+  if (!pixKey.trim() || pixKey.trim().length > 255) throw new Error("Informe uma chave Pix de até 255 caracteres.");
   const { error } = await supabase
     .from("site_settings")
     .update({ pix_key: pixKey.trim(), updated_at: new Date().toISOString() })

@@ -46,7 +46,7 @@ export async function fetchPhotos(albumId:string) {
   const photos:AlbumPhoto[]=[];
   let offset=0;
   while(true){
-    const {data,error}=await supabase.from("album_photos").select("id,album_id,storage_path,filename,created_at").eq("album_id",albumId).order("created_at").order("id").range(offset,offset+99);
+    const {data,error}=await supabase.from("album_photos").select("id,album_id,storage_path,original_path,filename,created_at").eq("album_id",albumId).order("created_at").order("id").range(offset,offset+99);
     if(error)throw error;
     if(!data?.length)break;
     photos.push(...data);offset+=data.length;
