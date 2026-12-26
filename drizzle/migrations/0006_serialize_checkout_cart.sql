@@ -1,0 +1,1 @@
+DO $$ DECLARE definition text; BEGIN SELECT pg_get_functiondef('public.create_photo_order(text,text,text)'::regprocedure) INTO definition; definition := replace(definition, 'SELECT * INTO v_cart FROM public.carts WHERE user_id = v_user;', 'SELECT * INTO v_cart FROM public.carts WHERE user_id = v_user FOR UPDATE;'); EXECUTE definition; END $$;
