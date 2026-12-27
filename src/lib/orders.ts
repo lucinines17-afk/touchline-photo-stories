@@ -221,6 +221,73 @@ export const myOrdersOptions = () =>
 export const adminOrdersOptions = () =>
   queryOptions({ queryKey: ["orders", "admin"], queryFn: () => fetchOrders(true) });
 
+
+export type FinancialSummary = {
+  totalRevenueCents: number;
+  monthlyRevenueCents: number;
+  salesCount: number;
+  photosSold: number;
+};
+
+export function getMonthRange(now = new Date()) {
+  const start = new Date(now.getFullYear(), now.getMonth(), 1);
+  const end = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+  return { start: start.toISOString(), end: end.toISOString() };
+}
+
+function aggregateNumber(data: unknown, key: string) {
+  const row = (Array.isArray(data) ? data[0] : data) as Record<string, unknown> | null | undefined;
+  const value = row?.[key];
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim()) {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+  return 0;
+}
+
+export function buildFinancialSummary(totalData: unknown, monthlyData: unknown, salesCount: number): FinancialSummary {
+  return {
+    totalRevenueCents: aggregateNumber(totalData, "total_revenue"),
+    monthlyRevenueCents: aggregateNumber(monthlyData, "monthly_revenue"),
+    salesCount,
+    photosSold: aggregateNumber(totalData, "photos_sold"),
+  };
+}
+
+async function fetchFinancialSummary(): Promise<FinancialSummary> {
+  const { start, end } = getMonthRange();
+  const [total, monthly, sales] = await Promise.all([
+    supabase
+      .from("orders")
+      .select("total_revenue:total_cents.sum(),photos_sold:photo_count.sum()")
+      .eq("status", "payment_approved")
+      .maybeSingle(),
+    supabase
+      .from("orders")
+      .select("monthly_revenue:total_cents.sum()")
+      .eq("status", "payment_approved")
+      .gte("created_at", start)
+      .lt("created_at", end)
+      .maybeSingle(),
+    supabase
+      .from("orders")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "payment_approved"),
+  ]);
+  if (total.error) throw total.error;
+  if (monthly.error) throw monthly.error;
+  if (sales.error) throw sales.error;
+  return buildFinancialSummary(total.data, monthly.data, sales.count ?? 0);
+}
+
+export const adminFinancialOptions = () =>
+  queryOptions({
+    queryKey: ["orders", "financial"],
+    queryFn: fetchFinancialSummary,
+    staleTime: 30_000,
+  });
+
 async function fetchOrder(id: string): Promise<OrderWithItems> {
   const { data: order, error: orderError } = await supabase
     .from("orders")

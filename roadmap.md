@@ -1,5 +1,7 @@
 # BODART — tarefas atuais
 
+- [ ] Reorganizar o painel em Financeiro, Pedidos, Álbuns e Configurações, preservando dados e funções.
+- [ ] Verificar métricas, abas, visibilidade dos álbuns e responsividade do painel.
 - [x] Verificar a troca automática do carrossel a cada 3 segundos.
 - [x] Analisar e preservar a estrutura atual para integrar as compras.
 - [x] Implementar carrinho persistente com fotos a R$ 12, sem duplicação.

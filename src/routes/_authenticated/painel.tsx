@@ -1,29 +1,40 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { BarChart3, ClipboardList, Images, Settings2 } from "lucide-react";
+import { z } from "zod";
+import { AdminFinancial } from "@/components/bodart/admin-financial";
 import { AdminOrders } from "@/components/bodart/admin-orders";
-import { Plus, Pencil, Trash2, Images } from "lucide-react";
-import { toast } from "sonner";
+import { AdminAlbums } from "@/components/bodart/admin-albums";
+import { AdminSettings } from "@/components/bodart/admin-settings";
+import { checkAdmin } from "@/lib/admin";
 import { Button } from "@/components/ui/button";
-import { adminAlbumsOptions, checkAdmin, deleteAlbum } from "@/lib/admin";
-import { PAGE_SIZE } from "@/lib/albums";
-import { formatGameDate } from "@/data/bodart";
-export const Route=createFileRoute("/_authenticated/painel")({
-  beforeLoad:async()=>{if(!await checkAdmin())throw redirect({to:"/acesso-negado"});},
-  head:()=>({meta:[{title:"Gerenciar álbuns | BODART"},{name:"description",content:"Painel exclusivo de administração dos álbuns BODART."},{name:"robots",content:"noindex"},{property:"og:title",content:"Painel BODART"},{property:"og:description",content:"Gerenciamento de álbuns."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),
-  component:AdminPage,
+
+const tabs = [
+  { id: "financeiro", label: "Financeiro", icon: BarChart3 },
+  { id: "pedidos", label: "Pedidos", icon: ClipboardList },
+  { id: "albuns", label: "Álbuns", icon: Images },
+  { id: "configuracoes", label: "Configurações", icon: Settings2 },
+] as const;
+
+export const Route = createFileRoute("/_authenticated/painel")({
+  validateSearch: z.object({ tab: z.string().default("financeiro").catch("financeiro") }),
+  beforeLoad: async () => { if (!await checkAdmin()) throw redirect({ to: "/acesso-negado" }); },
+  head: () => ({ meta: [{ title: "Painel administrativo | BODART" }, { name: "description", content: "Administração BODART de financeiro, pedidos, álbuns e configurações." }, { name: "robots", content: "noindex" }, { property: "og:title", content: "Painel administrativo BODART" }, { property: "og:description", content: "Gestão exclusiva da plataforma BODART." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  component: AdminPage,
 });
-function AdminPage(){
-  const [page,setPage]=useState(0);const query=useQuery(adminAlbumsOptions(page));const client=useQueryClient();
-  const remove=useMutation({mutationFn:deleteAlbum,onSuccess:()=>{void client.invalidateQueries({queryKey:["albums"]});toast.success("Álbum excluído");},onError:e=>toast.error(e.message)});
-  return <section className="mx-auto min-h-screen max-w-6xl px-4 pb-12 pt-28 sm:px-8">
-    <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><div><p className="eyebrow text-brand">Administração exclusiva</p><h1 className="display-type mt-2 text-5xl">Seus álbuns</h1><p className="mt-3 text-sm text-muted-foreground">Crie álbuns e confira os pedidos com Pix manual.</p></div><Button asChild className="h-12"><Link to="/album/novo"><Plus/>Novo álbum</Link></Button></div>
-    <AdminOrders/>
-    <div className="mb-6 flex items-center justify-between rounded-xl border bg-card p-5"><span className="flex items-center gap-2 text-sm"><Images className="text-brand"/> {query.data?.total ?? 0} álbuns cadastrados</span><Link to="/perfil" className="text-sm underline">Meu perfil</Link></div>
-    {query.isPending ? <p role="status">Carregando álbuns...</p> : query.error ? <p role="alert">Não foi possível carregar o painel. Atualize para tentar novamente.</p> : !query.data?.albums.length ? <div className="rounded-xl border border-dashed p-10 text-center"><h2 className="text-lg font-semibold">Seu primeiro álbum começa aqui</h2><p className="mt-3 text-sm text-muted-foreground">Cadastre a partida e envie suas fotografias antes de publicar.</p></div> : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{query.data.albums.map((album,index)=><article key={album.id} className="overflow-hidden rounded-xl border bg-card">
-      <div className="aspect-video bg-muted">{query.data.games[index]?.cover ? <img src={query.data.games[index]?.cover} alt={album.title} loading="lazy" className="size-full object-cover"/> : <div className="grid h-full place-items-center text-muted-foreground"><Images/></div>}</div>
-      <div className="p-5"><span className="rounded-full bg-brand-soft px-3 py-1 text-xs text-brand">{album.status==="draft" ? "Rascunho" : "Publicado"}</span><h2 className="mt-3 text-lg font-bold">{album.title}</h2><p className="mt-1 text-xs text-muted-foreground">{album.home_team} × {album.away_team}</p><p className="mt-3 text-xs">{formatGameDate(album.match_date)} · {album.photo_count} fotos</p><div className="mt-4 flex gap-2"><Button asChild variant="outline" className="h-11 flex-1"><Link to="/album/$albumId" params={{albumId:album.id}}><Pencil/>Editar álbum</Link></Button><Button variant="outline" className="h-11" aria-label={`Excluir álbum ${album.title}`} disabled={remove.isPending} onClick={()=>{if(window.confirm(`Excluir o álbum “${album.title}” e todas as suas fotos? Essa ação não pode ser desfeita.`))remove.mutate(album.id);}}><Trash2/></Button></div></div>
-    </article>)}</div>}
-    {(query.data?.total ?? 0)>PAGE_SIZE ? <div className="mt-6 flex justify-between"><Button variant="outline" disabled={!page} onClick={()=>setPage(page-1)}>Página anterior</Button><Button variant="outline" disabled={(page+1)*PAGE_SIZE >= (query.data?.total ?? 0)} onClick={()=>setPage(page+1)}>Próxima página</Button></div> : null}
-  </section>;
+
+function AdminPage() {
+  const { tab } = Route.useSearch();
+  const activeTab = tabs.some((item) => item.id === tab) ? tab : "financeiro";
+  return <main className="admin-theme min-h-screen"><section className="mx-auto max-w-7xl px-4 pb-16 pt-28 sm:px-8">
+    <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <div><p className="eyebrow text-brand">Administração exclusiva</p><h1 className="display-type mt-2 text-5xl">Painel administrativo</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Gerencie vendas, pedidos, álbuns e configurações em um só lugar.</p></div>
+      <Button asChild variant="outline" className="h-12 shrink-0"><Link to="/perfil">Meu perfil</Link></Button>
+    </div>
+    <nav aria-label="Seções do painel" className="mt-8 grid grid-cols-2 gap-2 rounded-xl border bg-card p-2 sm:grid-cols-4">
+      {tabs.map((item) => { const Icon = item.icon; const active = activeTab === item.id; return <Link key={item.id} to="/painel" search={{ tab: item.id }} aria-current={active ? "page" : undefined} className={`flex min-h-12 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors ${active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"}`}><Icon className="size-4 shrink-0" />{item.label}</Link>; })}
+    </nav>
+    <div className="mt-8">
+      {activeTab === "financeiro" ? <AdminFinancial /> : activeTab === "pedidos" ? <AdminOrders /> : activeTab === "albuns" ? <AdminAlbums /> : <AdminSettings />}
+    </div>
+  </section></main>;
 }
