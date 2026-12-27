@@ -2,13 +2,13 @@
 
 - [x] Verificar a troca automática do carrossel a cada 3 segundos.
 - [x] Analisar e preservar a estrutura atual para integrar as compras.
-- [ ] Implementar carrinho persistente com fotos a R$ 12, sem duplicação.
+- [x] Implementar carrinho persistente com fotos a R$ 12, sem duplicação.
 - [x] Cadastrar a chave Pix informada: 27996616183.
-- [ ] Implementar identificação do cliente, pedido único e Pix manual com chave administrável.
-- [ ] Criar gestão administrativa de pedidos e status, com aprovação exclusiva do administrador.
-- [ ] Proteger originais e liberar downloads somente após aprovação manual.
-- [ ] Criar Minhas compras com pedidos e downloads do próprio cliente.
-- [ ] Verificar compra, aprovação e downloads no celular e no computador.
+- [x] Implementar identificação do cliente, pedido único e Pix manual com chave administrável.
+- [x] Criar gestão administrativa de pedidos e status, com aprovação exclusiva do administrador.
+- [x] Proteger originais e liberar downloads somente após aprovação manual.
+- [x] Criar Minhas compras com pedidos e downloads do próprio cliente.
+- [x] Verificar compra, aprovação e downloads no celular e no computador.
 - [x] Substituir a capa institucional pelo carrossel automático de Últimos eventos e verificar celular e computador.
 - [x] Conectar álbuns e fotos reais à Lovable Cloud, sem dados fictícios.
 - [x] Proteger painel com autenticação e permissão exclusiva de administrador.
@@ -18,5 +18,7 @@
 - [x] Exibir publicados em Últimos eventos e galerias próprias.
 - [x] Verificar bloqueio real de visitantes e usuários comuns, perfil persistente e uso pelo celular.
 - [x] Exercitar criação, envio múltiplo, prévia, publicação, edição e exclusão em teste isolado.
-- [ ] Confirmar envio e publicação reais com a conta do administrador — aguarda cadastro e confirmação da conta.
-- [ ] Conceder acesso ao administrador — reservado para lucinines17@gmail.com; aguardando cadastro e confirmação da conta.
+- [x] Confirmar envio e publicação reais com a conta do administrador.
+- [x] Confirmar acesso administrativo de lucinines17@gmail.com.
+
+- [ ] Exercitar isolamento de pedidos entre duas contas reais distintas — aguarda uma segunda conta autorizada para teste.

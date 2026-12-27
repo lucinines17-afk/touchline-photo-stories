@@ -55,6 +55,10 @@ export type OrderItem = {
 
 export type OrderWithItems = Order & { items: OrderItem[] };
 
+export function canDownloadOrder(status: OrderStatus, ownerId: string, callerId: string) {
+  return status === "payment_approved" && ownerId === callerId;
+}
+
 export function formatPrice(cents: number) {
   return new Intl.NumberFormat("pt-BR", {
     style: "currency",

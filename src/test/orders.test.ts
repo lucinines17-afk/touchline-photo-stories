@@ -1,6 +1,11 @@
 import { describe,it,expect } from "vitest";
-import { formatPrice, PHOTO_PRICE_CENTS, isValidCpf, isValidPhone, orderStatusLabels } from "@/lib/orders";
+import { formatPrice, PHOTO_PRICE_CENTS, isValidCpf, isValidPhone, orderStatusLabels, canDownloadOrder } from "@/lib/orders";
 describe("regras de compra BODART",()=>{
+ it("não libera pedido apenas criado",()=>expect(canDownloadOrder("waiting_payment","cliente-a","cliente-a")).toBe(false));
+ it("não libera pedido em análise",()=>expect(canDownloadOrder("under_review","cliente-a","cliente-a")).toBe(false));
+ it("não libera pedido recusado",()=>expect(canDownloadOrder("payment_rejected","cliente-a","cliente-a")).toBe(false));
+ it("libera pedido aprovado ao próprio cliente",()=>expect(canDownloadOrder("payment_approved","cliente-a","cliente-a")).toBe(true));
+ it("não libera pedido aprovado de outro cliente",()=>expect(canDownloadOrder("payment_approved","cliente-a","cliente-b")).toBe(false));
  it("cobra R$ 12 por foto",()=>expect(PHOTO_PRICE_CENTS).toBe(1200));
  it("calcula três fotos a R$ 36",()=>expect(formatPrice(3*PHOTO_PRICE_CENTS).replace(/\s/g," ")).toBe("R$ 36,00"));
  it("aceita CPF com dígitos verificadores válidos",()=>expect(isValidCpf("529.982.247-25")).toBe(true));

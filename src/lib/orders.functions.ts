@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { isValidCpf, isValidPhone } from "@/lib/orders";
+import { isValidCpf, isValidPhone, canDownloadOrder } from "@/lib/orders";
 
 const cartSchema = z.object({
   photoIds: z.array(z.string().uuid()).min(1).max(100),
@@ -113,12 +113,12 @@ export const createOrderDownloadsFn = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { data: order, error: orderError } = await context.supabase
       .from("orders")
-      .select("id, status")
+      .select("id, status, user_id")
       .eq("id", data.orderId)
       .eq("user_id", context.userId)
       .single();
     if (orderError) throw orderError;
-    if (order.status !== "payment_approved") {
+    if (!canDownloadOrder(order.status, order.user_id, context.userId)) {
       throw new Error("Os downloads ficam disponíveis após a aprovação do pagamento.");
     }
     let query = context.supabase
@@ -129,14 +129,13 @@ export const createOrderDownloadsFn = createServerFn({ method: "POST" })
     const { data: items, error: itemsError } = await query;
     if (itemsError) throw itemsError;
     if (!items.length) throw new Error("Nenhuma fotografia encontrada neste pedido.");
-    const files = await Promise.all(
-      items.map(async (item) => {
+    const files = [];
+    for (const item of items) {
         const { data: signed, error } = await context.supabase.storage
           .from("original-photos")
           .createSignedUrl(item.original_path, 60, { download: item.filename });
         if (error) throw error;
-        return { photoId: item.photo_id, filename: item.filename, url: signed.signedUrl };
-      }),
-    );
+        files.push({ photoId: item.photo_id, filename: item.filename, url: signed.signedUrl });
+    }
     return { files };
   });
