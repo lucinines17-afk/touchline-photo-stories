@@ -50,6 +50,13 @@
       "when": 1798281623370,
       "tag": "0006_serialize_checkout_cart",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798417231430,
+      "tag": "0007_admin_financial_summary",
+      "breakpoints": true
     }
   ]
 }

@@ -257,28 +257,12 @@ export function buildFinancialSummary(totalData: unknown, monthlyData: unknown, 
 
 async function fetchFinancialSummary(): Promise<FinancialSummary> {
   const { start, end } = getMonthRange();
-  const [total, monthly, sales] = await Promise.all([
-    supabase
-      .from("orders")
-      .select("total_revenue:total_cents.sum(),photos_sold:photo_count.sum()")
-      .eq("status", "payment_approved")
-      .maybeSingle(),
-    supabase
-      .from("orders")
-      .select("monthly_revenue:total_cents.sum()")
-      .eq("status", "payment_approved")
-      .gte("created_at", start)
-      .lt("created_at", end)
-      .maybeSingle(),
-    supabase
-      .from("orders")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "payment_approved"),
-  ]);
-  if (total.error) throw total.error;
-  if (monthly.error) throw monthly.error;
-  if (sales.error) throw sales.error;
-  return buildFinancialSummary(total.data, monthly.data, sales.count ?? 0);
+  const { data, error } = await supabase.rpc("admin_financial_summary", {
+    p_month_start: start,
+    p_month_end: end,
+  });
+  if (error) throw error;
+  return buildFinancialSummary(data, data, aggregateNumber(data, "sales_count"));
 }
 
 export const adminFinancialOptions = () =>

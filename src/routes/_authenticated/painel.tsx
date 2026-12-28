@@ -25,7 +25,7 @@ export const Route = createFileRoute("/_authenticated/painel")({
 function AdminPage() {
   const { tab } = Route.useSearch();
   const activeTab = tabs.some((item) => item.id === tab) ? tab : "financeiro";
-  return <main className="admin-theme min-h-screen"><section className="mx-auto max-w-7xl px-4 pb-16 pt-28 sm:px-8">
+  return <div className="admin-theme min-h-screen"><section className="mx-auto max-w-7xl px-4 pb-16 pt-28 sm:px-8">
     <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
       <div><p className="eyebrow text-brand">Administração exclusiva</p><h1 className="display-type mt-2 text-5xl">Painel administrativo</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Gerencie vendas, pedidos, álbuns e configurações em um só lugar.</p></div>
       <Button asChild variant="outline" className="h-12 shrink-0"><Link to="/perfil">Meu perfil</Link></Button>
@@ -36,5 +36,5 @@ function AdminPage() {
     <div className="mt-8">
       {activeTab === "financeiro" ? <AdminFinancial /> : activeTab === "pedidos" ? <AdminOrders /> : activeTab === "albuns" ? <AdminAlbums /> : <AdminSettings />}
     </div>
-  </section></main>;
+  </section></div>;
 }

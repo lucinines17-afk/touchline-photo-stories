@@ -373,6 +373,15 @@ export type Database = {
       }
     }
     Functions: {
+      admin_financial_summary: {
+        Args: { p_month_end: string; p_month_start: string }
+        Returns: {
+          monthly_revenue: number
+          photos_sold: number
+          sales_count: number
+          total_revenue: number
+        }[]
+      }
       create_photo_order: {
         Args: { p_cpf: string; p_full_name: string; p_phone: string }
         Returns: {
