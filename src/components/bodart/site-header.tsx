@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { accountOptions } from "@/lib/account";
 import { useState } from "react";
-import bodartLogo from "@/assets/bodart-sport-logo.png.asset.json";
+import bodartLogo from "@/assets/bodart-comunicacao-esportiva.png.asset.json";
 
 import { useBodart } from "@/components/bodart/bodart-provider";
 import { Button } from "@/components/ui/button";
@@ -24,9 +24,8 @@ const navigation = [
 
 export function Brand() {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <img src={bodartLogo.url} alt="Logo BODART SPORT" width={56} height={56} className="size-14 shrink-0 rounded-md object-contain" fetchPriority="high" />
-      <span className="display-type text-[1.65rem] leading-none tracking-[0.12em]">Bodart</span>
+    <span className="inline-flex items-center">
+      <img src={bodartLogo.url} alt="BODART — Comunicação esportiva" width={1060} height={280} className="h-auto w-[190px] shrink-0 object-contain sm:w-[220px]" fetchPriority="high" />
     </span>
   );
 }
