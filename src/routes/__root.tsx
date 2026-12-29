@@ -143,7 +143,7 @@ function RootComponent() {
         <ScrollManager />
         <SiteHeader />
         <main><Outlet /></main>
-        <div className="pb-20 lg:pb-0"><SiteFooter /></div>
+        <div className="pb-[calc(5.5rem+env(safe-area-inset-bottom))]"><SiteFooter /></div>
         <SelectionSheet />
         <Toaster position="bottom-right" />
       </BodartProvider>

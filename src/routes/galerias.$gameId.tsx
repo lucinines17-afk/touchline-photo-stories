@@ -142,7 +142,7 @@ function GalleryPage() {
       </section>
 
       {selectedInGame.length > 0 ? (
-        <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 items-center justify-between gap-4 rounded-xl border bg-popover p-3 pl-5 shadow-lg lg:bottom-4">
+        <div className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 items-center justify-between gap-4 rounded-xl border bg-popover p-3 pl-5 shadow-lg">
           <p className="text-sm"><strong>{selectedInGame.length}</strong> {selectedInGame.length === 1 ? "foto deste jogo" : "fotos deste jogo"}</p>
           <Button className="rounded-none text-xs uppercase tracking-wider" onClick={() => setSelectionOpen(true)}>Revisar <ArrowRight /></Button>
         </div>

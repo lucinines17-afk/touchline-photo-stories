@@ -1,5 +1,9 @@
 # BODART — tarefas atuais
 
+- [x] Reorganizar cabeçalho e barra inferior, preservando menu, carrinho e pedidos.
+- [x] Verificar navegação no celular e computador e contador com seleção e remoção em galeria real.
+- [x] Deixar FAVORITOS desativado por enquanto, conforme pedido.
+
 - [x] Reorganizar o painel em Financeiro, Pedidos, Álbuns e Configurações, preservando dados e funções.
 - [x] Verificar métricas, abas, visibilidade dos álbuns e responsividade do painel.
 - [x] Verificar a troca automática do carrossel a cada 3 segundos.
