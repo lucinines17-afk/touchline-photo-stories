@@ -58,10 +58,7 @@ function Index() {
     <>
       <section id="jogos" aria-labelledby="ultimos-eventos-titulo" className="scroll-mt-20 pt-[104px] sm:pt-32">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
-          <div className="mb-5 flex items-end justify-between gap-3">
-            <h1 id="ultimos-eventos-titulo" className="display-type text-3xl sm:text-4xl">Últimos eventos</h1>
-            {latestGames.length ? <span className="shrink-0 text-xs text-muted-foreground">Mais recentes primeiro</span> : null}
-          </div>
+          <h1 id="ultimos-eventos-titulo" className="sr-only">Últimos eventos</h1>
 
           {latestError ? (
             <p role="alert" className="rounded-xl border border-dashed px-6 py-12 text-center text-sm">{latestError}</p>

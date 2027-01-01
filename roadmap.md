@@ -1,5 +1,8 @@
 # BODART — tarefas atuais
 
+- [x] Simplificar carrossel para imagens sem textos nem setas, com transições suaves.
+- [x] Verificar troca automática e abertura direta de galerias individuais no celular e computador.
+
 - [x] Reorganizar cabeçalho e barra inferior, preservando menu, carrinho e pedidos.
 - [x] Verificar navegação no celular e computador e contador com seleção e remoção em galeria real.
 - [x] Deixar FAVORITOS desativado por enquanto, conforme pedido.

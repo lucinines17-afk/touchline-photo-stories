@@ -5,7 +5,6 @@ import { galleryOptions } from "@/lib/albums";
 import { useState } from "react";
 
 import { useBodart } from "@/components/bodart/bodart-provider";
-import { GameCard } from "@/components/bodart/game-card";
 import { PhotoCard } from "@/components/bodart/photo-card";
 import { Button } from "@/components/ui/button";
 import {
@@ -35,7 +34,7 @@ export const Route = createFileRoute("/galerias/$gameId")({
 
 function GalleryPage() {
   const { gameId } = Route.useParams();
-  const { games, championships, selectedPhotos, togglePhoto, setSelectionOpen } = useBodart();
+  const { championships, selectedPhotos, togglePhoto, setSelectionOpen } = useBodart();
   const [currentIndex, setCurrentIndex] = useState<number | null>(null);
   const query = useQuery(galleryOptions(gameId));
   const game = query.data ?? Route.useLoaderData();
@@ -60,7 +59,6 @@ function GalleryPage() {
   const currentPhoto = currentIndex === null ? undefined : game.photos[currentIndex];
   const selectedInGame = selectedPhotos.filter((photo) => photo.gameId === game.id);
   const allSelected = game.photos.length > 0 && selectedInGame.length === game.photos.length;
-  const relatedGames = games.filter((item) => item.championshipId === game.championshipId && item.id !== game.id).slice(0, 2);
 
   function toggleAll() {
     game?.photos.forEach((photo) => {
@@ -146,16 +144,6 @@ function GalleryPage() {
           <p className="text-sm"><strong>{selectedInGame.length}</strong> {selectedInGame.length === 1 ? "foto deste jogo" : "fotos deste jogo"}</p>
           <Button className="rounded-none text-xs uppercase tracking-wider" onClick={() => setSelectionOpen(true)}>Revisar <ArrowRight /></Button>
         </div>
-      ) : null}
-
-      {relatedGames.length > 0 ? (
-        <section className="border-t bg-secondary/30 py-20">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-            <p className="eyebrow mb-4 text-muted-foreground">Continue explorando</p>
-            <h2 className="display-type mb-10 text-5xl sm:text-6xl">Mais jogos do campeonato</h2>
-            <div className="grid gap-8 lg:grid-cols-2">{relatedGames.map((item) => <GameCard key={item.id} game={item} />)}</div>
-          </div>
-        </section>
       ) : null}
 
       <Dialog open={currentPhoto !== undefined} onOpenChange={(open) => { if (!open) setCurrentIndex(null); }}>
